@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Altamar protótipo 3D</title>
-<meta name="claude:search" content="Protótipo de site imobiliário premium com maquete 3D interativa do litoral: o visitante gira o mapa, escolhe um empreendimento, assiste a um filme 3D guiado, abre o espelho de vendas, vê planta humanizada em 2D e 3D, simula a vista por andar, compara unidades e simula investimento com aluguel por temporada. Visual escuro e quente, com títulos em serifa fina, como um showroom de alto padrão. Dados fictícios.">
+<meta name="claude:search" content="Protótipo interno de site imobiliário premium do litoral norte de SC: destaque com fotos em tela cheia, catálogo de imóveis com busca em linguagem natural, filtros e página do imóvel com galeria, mapa 2D dos lançamentos, espelho de vendas, planta humanizada em 2D e 3D, vista por andar, comparador e simulador de temporada. Visual escuro e quente com títulos em serifa fina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -252,40 +252,77 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media(max-width:1180px){.fbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lbody{grid-template-columns:minmax(0,1fr)}.side{position:static}.fbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.hm{display:none}.mview .txt.tp{top:12px;bottom:auto}.mview .txt{left:12px;right:12px;padding:14px 16px}.grid{grid-template-columns:minmax(0,1fr)}.srow{flex-direction:column}.feat{grid-template-columns:minmax(0,1fr)}.lbar .cap{display:none}.media{height:52svh}}
+.hero{position:relative;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;background:#141210}
+.slides>div{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slides>div.on{opacity:1}
+.slides img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 9s linear}
+.slides>div.on img{transform:scale(1.1)}
+.hero .shade{background:linear-gradient(180deg,#0b0b0ab3 0%,transparent 26%,transparent 45%,#0b0b0af0 100%),linear-gradient(90deg,#0b0b0ad9 0%,#0b0b0a55 45%,transparent 70%)}
+.hsearch{display:flex;gap:0;margin-top:30px;max-width:560px;border:1px solid #f1ece466;background:#0b0b0a99;backdrop-filter:blur(10px)}
+.hsearch input{flex:1;min-width:0;min-height:56px;background:transparent;border:0;color:var(--ink);font:16px Inter,sans-serif;padding:0 18px}
+.hsearch input:focus{outline:0}
+.hsearch input::placeholder{color:#a39d93}
+.hcity{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px}
+.hcity button{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d8d2c8;padding:6px 0;border-bottom:1px solid #d8d2c866}
+.hcity button:hover{color:var(--ink);border-color:var(--ink)}
+.hcap{right:max(4vw,16px);bottom:clamp(40px,8vh,90px);width:300px;text-align:left}
+.hcap a{display:block;text-decoration:none;color:var(--ink)}
+.hcap strong{display:block;font:300 22px/1.2 Fraunces,serif;margin-top:6px}
+.hcap em{display:block;font-style:normal;font-size:13px;color:#d8d2c8;margin-top:6px}
+.hbars{display:flex;gap:6px;margin-top:16px}
+.hbars button{flex:1;height:22px;position:relative}
+.hbars button::before{content:"";position:absolute;left:0;right:0;top:10px;height:1px;background:#f1ece444}
+.hbars button i{position:absolute;left:0;top:10px;height:1px;width:0;background:var(--ink)}
+.hbars button.on i{width:100%;transition:width 6s linear}
+.hbars button.done i{width:100%}
+.rgn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 60px;margin-top:50px;align-items:start}
+.rmapw{border:1px solid var(--ln);background:#0e1113}
+#rmap{display:block;width:100%;height:auto}
+#rmap .dv{cursor:pointer;outline:none}#rmap .dv:focus-visible .rg{stroke-width:2.5;stroke-opacity:1}
+#rmap .dv text{transition:fill .2s}
+#rmap .dv:hover text.nm,#rmap .dv.on text.nm{fill:#c9a87a}
+#rmap .dv.off{opacity:.18}
+.rside{display:flex;flex-direction:column;gap:6px}
+.rsel{border:1px solid var(--ln2);padding:22px 24px;margin:14px 0 6px}
+.rsel h3{font-size:30px;margin-top:8px}
+.rsel .m{font-size:14px;color:var(--mut);margin-top:8px}
+.rsel p{font-size:15px;margin-top:12px;color:#ddd6cb}
+.rsel .acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px}
+.rlist{margin-top:10px}
+.rlist .it{grid-template-columns:34px minmax(0,1fr) auto}
+.lc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.lc:hover .ph img{transform:scale(1.04)}
+.gal>div>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal>div.pl>svg{inset:6%;width:88%;height:88%}
+@media(max-width:1000px){.rgn{grid-template-columns:minmax(0,1fr)}.hcap{display:none}}
+@media(max-width:600px){.hero .shade{background:linear-gradient(180deg,#0b0b0a99 0%,transparent 18%,#0b0b0ad0 42%,#0b0b0af5 100%)}.hero{height:88svh;min-height:560px}.hsearch{flex-direction:column}.hsearch .solidbtn{justify-content:center}}
 </style>
 </head>
 <body>
 <div class="prog" id="prog"></div>
 <header class="top" id="top">
-<a class="logo" href="#mapa"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2a9 9 0 1 0 9 9h-9z" fill="#f1ece4"/><rect x="14" y="14" width="5" height="5" fill="#c9a87a"/></svg>Altamar</a>
-<nav aria-label="Seções"><a href="#mapa">Mapa 3D</a><a href="#imoveis">Imóveis</a><a href="#empreendimento">Showroom</a><a href="#comparar">Comparar</a><a href="#simular">Investimento</a><a href="#contato">Contato</a></nav>
+<a class="logo" href="#inicio"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2a9 9 0 1 0 9 9h-9z" fill="#f1ece4"/><rect x="14" y="14" width="5" height="5" fill="#c9a87a"/></svg>Altamar</a>
+<nav aria-label="Seções"><a href="#imoveis">Imóveis</a><a href="#mapa">Lançamentos</a><a href="#empreendimento">Showroom</a><a href="#comparar">Comparar</a><a href="#simular">Investimento</a><a href="#contato">Contato</a></nav>
 </header>
 
-<section class="stage" id="mapa" aria-label="Maquete 3D do Litoral Norte">
-<canvas id="gl" aria-label="Maquete 3D interativa: arraste para girar, role para aproximar, toque num prédio para abrir"></canvas>
+<section class="hero" id="inicio" aria-label="Imóveis em destaque">
+<div class="slides" id="slides"></div>
 <div class="shade"></div>
-<div class="pins" id="pins"></div>
-<div class="ov filters">
-<div class="tabsrow" id="cities" role="group" aria-label="Cidade"></div>
-<div class="tabsrow" id="status" role="group" aria-label="Fase da obra"></div>
-</div>
 <div class="ov head" id="head">
 <span class="cap">Litoral Norte · Santa Catarina</span>
-<h1 style="margin-top:14px">Cada lançamento do litoral, antes de existir.</h1>
-<p>Itajaí, Balneário Camboriú e Itapema em uma maquete viva. Escolha o prédio, o andar e a vista, e veja quanto ele rende.</p>
-<div class="acts"><button class="pill" id="explore">Explorar a maquete</button><a class="lnk" href="#contato">Fale com um especialista</a></div>
+<h1 style="margin-top:14px">O litoral norte, imóvel por imóvel.</h1>
+<p>Itajaí, Balneário Camboriú e Itapema: prontos, usados e lançamentos, com planta, vista do andar e quanto cada imóvel rende.</p>
+<form class="hsearch" id="hsearch"><input id="hq" placeholder="Ex.: cobertura frente mar na Praia Brava" autocomplete="off" aria-label="O que você procura?"><button class="solidbtn" type="submit">Buscar</button></form>
+<div class="hcity" id="hcity"></div>
 </div>
-<div class="ov sel" id="sel" hidden></div>
-<div class="ov list" id="list" aria-label="Empreendimentos"></div>
-<div class="ov scrollcue"><span class="cap">Role</span><i></i></div>
+<div class="ov hcap" id="hcap"></div>
 </section>
-<div class="mlist" id="mlist" aria-label="Empreendimentos"></div>
 <section class="band" id="imoveis"><div class="in">
 <div class="split">
 <div><span class="cap">Imóveis à venda</span><h2>Prontos, usados e na planta, com a vista de cada andar.</h2></div>
 <div><p class="lead">Busque como você fala: escreva o que procura e a busca entende cidade, suítes, preço e distância do mar.</p></div>
 </div>
-<form class="smart" id="smart"><label for="sq" class="cap">Busca inteligente</label><div class="srow"><input id="sq" placeholder="Ex.: 3 suítes frente mar em Itapema até 5 milhões" autocomplete="off"><button class="pill" type="submit">Buscar</button></div><p class="small" id="sexp"></p></form>
+<form class="smart" id="smart"><label for="sq" class="cap">Busca inteligente</label><div class="srow"><input id="sq" placeholder="Ex.: 3 suítes com vista mar em Itapema até 8 milhões" autocomplete="off"><button class="pill" type="submit">Buscar</button></div><p class="small" id="sexp"></p></form>
 <div class="chips" id="chips"></div>
 <div class="fbar">
 <label>Cidade e bairro<select id="fcity"></select></label>
@@ -293,12 +330,27 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <label>Fase<select id="fphase"><option value="all">Todas</option><option value="Pronto">Pronto para morar</option><option value="planta">Na planta</option></select></label>
 <label>Suítes<select id="fsui"><option value="0">Qualquer</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></label>
 <label>Preço<select id="fprice"><option value="all">Qualquer</option><option value="0-2">Até R$ 2 mi</option><option value="2-4">R$ 2 a 4 mi</option><option value="4-6">R$ 4 a 6 mi</option><option value="6-10">R$ 6 a 10 mi</option><option value="10-99">Acima de R$ 10 mi</option></select></label>
-<label>Código<input id="fcode" placeholder="AL2041" autocomplete="off"></label>
+<label>Código<input id="fcode" placeholder="IM84378" autocomplete="off"></label>
 <label>Ordenar<select id="fsort"><option value="rel">Relevância</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="ad">Maior área</option><option value="dd">Maior desconto</option></select></label>
 </div>
 <div class="rhead"><span id="rcount"></span><button class="lnk" id="fclear" type="button">Limpar filtros</button></div>
 <div class="grid" id="grid"></div>
-<p class="small" style="margin-top:26px">Imóveis, edifícios, preços e imagens são fictícios e ilustrativos.</p>
+<p class="small" style="margin-top:26px">Fotos e dados de imóveis anunciados pela Imobille, usados só como referência neste protótipo interno.</p>
+</div></section>
+<section class="band" id="mapa"><div class="in">
+<div class="split">
+<div><span class="cap">Lançamentos</span><h2>Os lançamentos da orla, num mapa só.</h2></div>
+<div><p class="lead">Escolha a cidade e a fase da obra. Toque num ponto para ver o prédio, a tabela de unidades e o preço de cada andar.</p></div>
+</div>
+<div class="rgn">
+<div class="rmapw"><svg id="rmap" viewBox="0 0 640 640" role="img" aria-label="Mapa da orla com os lançamentos"></svg></div>
+<div class="rside">
+<div class="tabsrow" id="cities" role="group" aria-label="Cidade"></div>
+<div class="tabsrow" id="status" role="group" aria-label="Fase da obra"></div>
+<div class="rsel" id="sel" hidden></div>
+<div class="rlist" id="list" aria-label="Empreendimentos"></div>
+</div>
+</div>
 </div></section>
 
 <section class="band" id="empreendimento"><div class="in">
@@ -369,7 +421,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <div><p class="lead">A Altamar reúne os lançamentos da região, os conteúdos de cada construtora e a assessoria ao investidor em um só lugar.</p></div>
 </div>
 <div class="steps">
-<div><div class="n"><span>01</span><span>↗</span></div><h3>Explore a região</h3><p>Todos os lançamentos de Itajaí, Balneário Camboriú e Itapema na mesma maquete.</p></div>
+<div><div class="n"><span>01</span><span>↗</span></div><h3>Explore a região</h3><p>Todos os lançamentos de Itajaí, Balneário Camboriú e Itapema no mesmo mapa.</p></div>
 <div><div class="n"><span>02</span><span>↗</span></div><h3>Escolha o andar</h3><p>Espelho de vendas, planta humanizada, planta 3D e a vista de cada altura.</p></div>
 <div><div class="n"><span>03</span><span>↗</span></div><h3>Compare e simule</h3><p>Unidades lado a lado e a conta da temporada, com valorização e renda.</p></div>
 <div><div class="n"><span>04</span><span>↗</span></div><h3>Feche com assessoria</h3><p>Um especialista acompanha a compra, a distância ou no estande.</p></div>
@@ -379,7 +431,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <button class="solidbtn" data-lead>Agendar uma conversa</button>
 </div>
 </div></section>
-<footer class="foot"><span>Altamar · protótipo</span><span>Empreendimentos, construtoras, preços, disponibilidade e rentabilidade são fictícios. Feito com three.js, gratuito e de código aberto.</span></footer>
+<footer class="foot"><span>Altamar · protótipo</span><span>Fotos e dados dos imóveis à venda: Imobille, apenas como referência interna (não publicar). Lançamentos, construtoras, disponibilidade e rentabilidade são fictícios.</span></footer>
 
 <button class="wa" data-lead><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>WhatsApp</span></button>
 
@@ -437,99 +489,48 @@ function units(d){
 }
 DEVS.forEach(d=>{units(d);const av=d.all.filter(u=>u.st!=='s');d.from=Math.min(...(av.length?av:d.all).map(u=>u.price))});
 
-/* ---------- maquete 3D ---------- */
-const cv=$('gl'),stage=$('mapa');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-const S=new THREE.Scene();S.fog=new THREE.Fog('#1c1612',240,700);
-const C=new THREE.PerspectiveCamera(38,1,1,2000);C.position.set(200,110,95);
-const ctl=new THREE.OrbitControls(C,cv);ctl.target.set(-25,6,10);ctl.enableDamping=true;ctl.dampingFactor=.06;ctl.maxPolarAngle=1.36;ctl.minDistance=25;ctl.maxDistance=460;ctl.autoRotate=!RM;ctl.autoRotateSpeed=.25;
-S.add(new THREE.HemisphereLight('#ffd2b0','#0b0b0a',.55));
-const sun=new THREE.DirectionalLight('#ffb27a',1.05);sun.position.set(-230,70,-60);S.add(sun);
-const fill=new THREE.DirectionalLight('#8b9aa6',.28);fill.position.set(220,120,120);S.add(fill);
-const sea=new THREE.Mesh(new THREE.PlaneGeometry(1600,1600),new THREE.MeshStandardMaterial({color:'#121719',roughness:.38,metalness:.4}));sea.rotation.x=-Math.PI/2;sea.position.y=-.3;S.add(sea);
-const shape=(xa,xb)=>{const sh=new THREE.Shape();sh.moveTo(xa(-260),260);for(let z=-260;z<=260;z+=4)sh.lineTo(xa(z),-z);for(let z=260;z>=-260;z-=4)sh.lineTo(xb(z),-z);sh.closePath();const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);return g};
-S.add(new THREE.Mesh(shape(z=>cx(z)-4,()=>-500),new THREE.MeshStandardMaterial({color:'#191714',roughness:1,side:THREE.DoubleSide})));
-const beach=new THREE.Mesh(shape(z=>cx(z)+1.5,z=>cx(z)-4),new THREE.MeshStandardMaterial({color:'#6e5f4e',roughness:1,side:THREE.DoubleSide}));beach.position.y=.05;S.add(beach);
-const hillM=new THREE.MeshStandardMaterial({color:'#191a16',roughness:1,flatShading:true});
-[[-72,-14,14,8],[75,-14,15,9],[-74,-36,18,10],[77,-38,20,12]].forEach(([z,x,r,h])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),hillM);m.scale.set(r,h*.75,r*1.4);m.position.set(cx(z)+x,-h*.35,z);S.add(m)});
-const wc=document.createElement('canvas');wc.width=64;wc.height=128;const wx=wc.getContext('2d');
-wx.fillStyle='#231f1b';wx.fillRect(0,0,64,128);let ws=7;const wr=()=>(ws=ws*16807%2147483647)/2147483647;
-for(let y=2;y<128;y+=6)for(let x=3;x<64;x+=8){wx.fillStyle=wr()<.5?`rgba(255,${196+wr()*30|0},${130+wr()*50|0},${.5+wr()*.5})`:'#2c2722';wx.fillRect(x,y,5,3)}
-const wtex=new THREE.CanvasTexture(wc);
-const zones=[{z0:-165,z1:-96,max:16},{z0:-48,z1:52,max:34},{z0:100,z1:172,max:20}];
-const near=(x,z)=>DEVS.some(d=>Math.abs(z-d.z)<7&&Math.abs(x-(cx(d.z)-9))<7);
-let bs=3;const br=()=>(bs=bs*16807%2147483647)/2147483647;const blds=[];
-zones.forEach(zn=>{for(let z=zn.z0;z<=zn.z1;z+=5.2)for(let k=0;k<14;k++){const dist=8+k*5.2,x=cx(z)-dist;if(br()>1-dist/95)continue;if(near(x,z))continue;const h=2+zn.max*(.3+.7*br())*Math.pow(Math.max(.05,1-dist/80),1.3);blds.push([x+(br()-.5)*1.5,z+(br()-.5)*1.5,3+br()*1.6,h])}});
-const bm=new THREE.MeshStandardMaterial({color:'#2b2622',roughness:.85,map:wtex,emissive:'#ffc78c',emissiveMap:wtex,emissiveIntensity:.3});
-const inst=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),bm,blds.length);const o3=new THREE.Object3D();
-blds.forEach(([x,z,w,h],i)=>{o3.position.set(x,h/2,z);o3.scale.set(w,h,w);o3.updateMatrix();inst.setMatrixAt(i,o3.matrix)});S.add(inst);
-const lp=[];zones.forEach(zn=>{for(let z=zn.z0;z<=zn.z1;z+=2.2)lp.push(cx(z)-4.6,.6,z)});
-const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
-S.add(new THREE.Points(lg,new THREE.PointsMaterial({color:'#ffcf8f',size:1.3})));
-const pick=[];
-DEVS.forEach(d=>{
- const h=d.floors*.62,x=cx(d.z)-9,g=new THREE.Group();g.position.set(x,0,d.z);
- const tex=wtex.clone();tex.needsUpdate=true;tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1,d.floors/14);
- const mat=new THREE.MeshStandardMaterial({color:'#4a3f33',map:tex,emissive:'#ffd6a2',emissiveMap:tex,emissiveIntensity:.9,roughness:.28,metalness:.55,transparent:true});
- const body=new THREE.Mesh(new THREE.BoxGeometry(5.6,h,5.6),mat);body.position.y=h/2;body.userData.d=d;g.add(body);pick.push(body);
- const cm=new THREE.MeshBasicMaterial({color:'#f1ece4'});const crown=new THREE.Mesh(new THREE.BoxGeometry(5.9,.5,5.9),cm);crown.position.y=h+.25;g.add(crown);
- const ring=new THREE.Mesh(new THREE.RingGeometry(6,6.3,64),new THREE.MeshBasicMaterial({color:'#f1ece4',transparent:true,opacity:.35,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.2;g.add(ring);
- S.add(g);Object.assign(d,{h,mat,cm,ring,pos:new THREE.Vector3(x,0,d.z)});
-});
-
-/* filtros, pins, lista */
-const pinsEl=$('pins');
-pinsEl.innerHTML=DEVS.map(d=>`<button class="pin" data-id="${d.id}"><b>${d.name}</b><small>${d.hood} · ${mi(d.from)}</small></button>`).join('');
+/* ---------- lançamentos: mapa 2D ---------- */
 let fCity='all',fStat='all',cur=null,dev=DEVS[0];
 const ok=d=>(fCity==='all'||d.city===fCity)&&(fStat==='all'||d.status===fStat);
-const itHTML=(d)=>`<button class="it" data-id="${d.id}"><i>${String(DEVS.indexOf(d)+1).padStart(2,'0')}</i><strong>${d.name}</strong><em>${mi(d.from)}</em><span>${d.hood}, ${CITY[d.city]} · ${d.status}</span></button>`;
-const renderLists=()=>{const v=DEVS.filter(ok);$('list').innerHTML=$('mlist').innerHTML=v.length?v.map(itHTML).join(''):'<p class="small">Nenhum empreendimento com esses filtros.</p>';markCur()};
+const MY=z=>20+(z+185)*1.62,MX=z=>250+cx(z)*4;
+function drawMap(){
+ let co='';for(let z=-200;z<=200;z+=4)co+=`${MX(z).toFixed(1)},${MY(z).toFixed(1)} `;
+ const off=o=>{let p='';for(let z=-200;z<=200;z+=4)p+=`${(MX(z)+o).toFixed(1)},${MY(z).toFixed(1)} `;return p};
+ let g=`<defs><pattern id="rdot" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="#2c2925"/></pattern></defs><rect width="640" height="640" fill="#0e1113"/>`;
+ [10,22,38,58,84,116].forEach((o,i)=>g+=`<polyline points="${off(o)}" fill="none" stroke="#22323a" stroke-width="1" opacity="${(.9-i*.13).toFixed(2)}"/>`);
+ g+=`<polygon points="-10,-10 ${co} -10,660" fill="#151311"/><polygon points="-10,-10 ${co} -10,660" fill="url(#rdot)"/><polyline points="${co}" fill="none" stroke="#7a6853" stroke-width="2"/>`;
+ [['ITAJAÍ',-175],['BALNEÁRIO|CAMBORIÚ',-84],['ITAPEMA',92]].forEach(([n,z])=>g+=`<text x="132" y="${MY(z)}" font-size="10.5" letter-spacing="2.5" fill="#8a847a" font-family="Inter">${n.split('|').map((t,i)=>`<tspan x="132" dy="${i?14:0}">${t}</tspan>`).join('')}</text>`);
+ g+=`<text transform="translate(506 330) rotate(90)" text-anchor="middle" font-size="10" letter-spacing="6" fill="#3f5a66" font-family="Inter">OCEANO ATLÂNTICO</text>`;
+ g+=`<g transform="translate(470 34)"><line x1="0" y1="22" x2="0" y2="0" stroke="#9b958b"/><path d="M-4 7 0 0 4 7" fill="none" stroke="#9b958b"/><text x="0" y="36" text-anchor="middle" font-size="10" fill="#9b958b" font-family="Inter">N</text></g>`;
+ LS.forEach((l,i)=>{const b=BZ[l.city+'|'+l.bairro];if(!b)return;const z=b[0]+((i*7)%9-4)*1.6;g+=`<circle cx="${(MX(z)-12-Math.min(60,l.dist/25)-(i%3)*5).toFixed(1)}" cy="${MY(z).toFixed(1)}" r="2.6" fill="#c9a87a" opacity=".5"/>`});
+ DEVS.forEach(d=>{const x=MX(d.z)-8,y=MY(d.z);g+=`<g class="dv" data-id="${d.id}" tabindex="0" role="button" aria-label="${d.name}"><rect x="${x-14}" y="${y-18}" width="${MX(d.z)+230-x}" height="40" fill="transparent"/><circle class="rg" cx="${x}" cy="${y}" r="11" fill="none" stroke="#f1ece4" stroke-opacity=".35"/><circle class="pt" cx="${x}" cy="${y}" r="4.5" fill="#f1ece4"/><line x1="${x+12}" y1="${y}" x2="${MX(d.z)+44}" y2="${y}" stroke="#f1ece466"/><text class="nm" x="${MX(d.z)+50}" y="${y+1}" font-size="17" fill="#f1ece4" font-family="Fraunces,serif" font-weight="300">${d.name}</text><text x="${MX(d.z)+50}" y="${y+18}" font-size="10.5" letter-spacing="1" fill="#9b958b" font-family="Inter">${d.status.toUpperCase()} · ${mi(d.from)}</text></g>`});
+ g+=`<g transform="translate(134 616)" font-family="Inter" font-size="11" fill="#9b958b"><circle cx="5" cy="0" r="4.5" fill="#f1ece4"/><text x="16" y="4">Lançamentos</text><circle cx="115" cy="0" r="2.8" fill="#c9a87a" opacity=".7"/><text x="125" y="4">Imóveis à venda</text></g>`;
+ $('rmap').innerHTML=g;fitMap();
+}
+const mqM=matchMedia('(max-width:600px)'),fitMap=()=>$('rmap').setAttribute('viewBox',mqM.matches?'118 0 404 640':'0 0 640 640');mqM.addEventListener('change',fitMap);
+const itHTML=d=>`<button class="it" data-id="${d.id}"><i>${String(DEVS.indexOf(d)+1).padStart(2,'0')}</i><strong>${d.name}</strong><em>${mi(d.from)}</em><span>${d.hood}, ${CITY[d.city]} · ${d.status}</span></button>`;
+const renderLists=()=>{const v=DEVS.filter(ok);$('list').innerHTML=v.length?v.map(itHTML).join(''):'<p class="small">Nenhum empreendimento com esses filtros.</p>';markCur()};
 $('cities').innerHTML=[['all','Toda a região'],['itj','Itajaí'],['bc','Balneário Camboriú'],['itp','Itapema']].map(([k,n])=>`<button data-c="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
 $('status').innerHTML=[['all','Todas as fases'],['Lançamento','Lançamento'],['Em obras','Em obras'],['Pronto','Pronto']].map(([k,n])=>`<button data-s="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
-const VIEWS={all:[[200,110,95],[-25,6,10]],bc:[[95,58,32],[-10,10,0]],itj:[[80,46,-98],[-10,6,-128]],itp:[[85,55,178],[-10,8,135]]};
-$('cities').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;fCity=b.dataset.c;[...$('cities').children].forEach(x=>x.setAttribute('aria-pressed',x===b));applyF();const v=VIEWS[fCity];fly(v[0],v[1],1.8)});
-$('status').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;fStat=b.dataset.s;[...$('status').children].forEach(x=>x.setAttribute('aria-pressed',x===b));applyF()});
-const paint=()=>DEVS.forEach(d=>{const v=ok(d);d.mat.opacity=v?1:.15;d.cm.color.set(!v?'#3a3631':d===cur?'#c9a87a':'#f1ece4');d.ring.material.color.set(d===cur?'#c9a87a':'#f1ece4');d.ring.visible=v;d.mat.emissiveIntensity=d===cur?1.35:.9});
+const setCity=c=>{fCity=c;[...$('cities').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));if(cur&&!ok(cur))cur=null;drawSel();applyF()};
+$('cities').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)setCity(b.dataset.c)});
+$('status').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;fStat=b.dataset.s;[...$('status').children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(cur&&!ok(cur))cur=null;drawSel();applyF()});
+const paint=()=>document.querySelectorAll('#rmap .dv').forEach(g=>{const d=DEVS.find(x=>x.id===g.dataset.id),on=d===cur;g.classList.toggle('off',!ok(d));g.classList.toggle('on',on);g.querySelector('.pt').setAttribute('fill',on?'#c9a87a':'#f1ece4');g.querySelector('.rg').setAttribute('stroke',on?'#c9a87a':'#f1ece4')});
 const applyF=()=>{paint();renderLists()};
-const markCur=()=>document.querySelectorAll('.it,.pin').forEach(c=>{const on=!!cur&&c.dataset.id===cur.id;if(c.classList.contains('it'))c.setAttribute('aria-current',on);else c.classList.toggle('on',on)});
-
-/* voos e filme */
-let fl=null,film=null;
-function fly(p,t,dur){const P=Array.isArray(p)?new THREE.Vector3(...p):p.clone(),T=Array.isArray(t)?new THREE.Vector3(...t):t.clone();if(RM||!dur){C.position.copy(P);ctl.target.copy(T);fl=null;return}fl={p0:C.position.clone(),t0:ctl.target.clone(),P,T,t:0,dur}}
-const chapters=d=>{const p=d.pos,h=d.h,v=(x,y,z)=>new THREE.Vector3(p.x+x,y,p.z+z);return[
- ['Chegada pelo mar',v(110,h*.9,55),v(0,h*.45,0),`${d.name}, na orla de ${d.hood}.`],
- ['Fachada',v(24,h*.55,20),v(0,h*.6,0),`${d.floors} andares, ${d.cols.length} unidades por andar e cobertura duplex.`],
- ['Vista do rooftop',v(-3,h+6,4),v(80,h*.55,10),'Do alto, a linha do mar. É essa vista que se compra no litoral.'],
- ['Entorno',v(-55,h*1.3,-60),v(0,h*.3,0),`Entrega ${d.del}. Desça para o showroom e escolha o andar.`]]};
-function playFilm(){if(!cur)return;ctl.autoRotate=false;film={ch:chapters(cur),i:-1,t:0};nextCh()}
-function nextCh(){film.i++;if(film.i>=film.ch.length){film=null;drawSel();return}const c=film.ch[film.i];fly(c[1],c[2],2.6);film.t=0;drawSel()}
-function select(d,go=true){
- cur=d;ctl.autoRotate=false;paint();markCur();film=null;drawSel();
- if(go){const p=d.pos;fly([p.x+72,d.h*.8,p.z+46],[p.x,d.h*.45,p.z],1.8)}
- if(dev!==d)openDev(d);
-}
+const markCur=()=>document.querySelectorAll('.it').forEach(c=>c.setAttribute('aria-current',!!cur&&c.dataset.id===cur.id));
+function select(d){cur=d;paint();markCur();drawSel();if(dev!==d)openDev(d)}
 function drawSel(){
- const d=cur,el=$('sel');$('head').hidden=!!d;el.hidden=!d;if(!d)return;
+ const d=cur,el=$('sel');el.hidden=!d;if(!d)return;
  const av=d.all.filter(u=>u.st==='d').length;
- el.innerHTML=`<span class="cap">${d.hood} · ${CITY[d.city]}</span><h3>${d.name}</h3><div class="m">${d.status} · ${av} unidades disponíveis · a partir de ${mi(d.from)}</div>
- ${film?`<div class="chap">${film.ch.map((c,i)=>`<span><i style="width:${i<film.i?100:0}%" ${i===film.i?'id="capi"':''}></i></span>`).join('')}</div><div class="capt"><b>${film.ch[film.i][0]}.</b> ${film.ch[film.i][3]}</div>`:''}
- <div class="acts"><button class="pill${film?' on':''}" id="bfilm">${film?'Parar filme':'Assistir filme 3D'}</button><a class="lnk" href="#empreendimento">Ver unidades</a><button class="lnk" id="bback">Voltar à região</button></div>`;
- $('bfilm').onclick=()=>{if(film){film=null;drawSel()}else playFilm()};
- $('bback').onclick=()=>{cur=null;film=null;paint();markCur();drawSel();const v=VIEWS[fCity];fly(v[0],v[1],1.8)};
+ el.innerHTML=`<span class="cap">${d.hood} · ${CITY[d.city]}</span><h3>${d.name}</h3><div class="m">${d.status} · ${d.status==='Pronto'?'pronto para morar':'entrega '+d.del} · ${av} unidades disponíveis · a partir de ${mi(d.from)}</div><p>${d.lead}</p>
+ <div class="acts"><a class="pill" href="#empreendimento">Ver unidades e preços</a><button class="lnk" id="bback">Fechar</button></div>`;
+ $('bback').onclick=()=>{cur=null;paint();markCur();drawSel()};
 }
 const onPick=e=>{const b=e.target.closest('[data-id]');if(b){const d=DEVS.find(x=>x.id===b.dataset.id);if(d)select(d)}};
-pinsEl.addEventListener('click',onPick);$('list').addEventListener('click',onPick);$('mlist').addEventListener('click',onPick);
-$('explore').addEventListener('click',()=>select(DEVS[0]));
-const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
-const hit=e=>{const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,C);const h=ray.intersectObjects(pick)[0];return h&&ok(h.object.userData.d)?h.object.userData.d:null};
-cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];film=null;fl=null;ctl.autoRotate=false});
-cv.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const d=hit(e);if(d)select(d)}down=null});
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)cv.style.cursor=hit(e)?'pointer':'grab'});
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
-const roS=new ResizeObserver(size);roS.observe(stage);
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const pv=new THREE.Vector3();let last=performance.now(),stageVis=true,p3vis=false,tab='plan';
-new IntersectionObserver(es=>{stageVis=es[0].isIntersecting}).observe(stage);
+$('rmap').addEventListener('click',onPick);$('list').addEventListener('click',onPick);
+$('rmap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onPick(e)}});
+
+let last=performance.now(),p3vis=false,tab='plan';
 
 /* ---------- showroom ---------- */
 let selU=null,tm='tarde';
@@ -557,12 +558,12 @@ function pickU(u){
  <div class="sib">${row.map(x=>`<button data-sib="${x.id}" class="${x.id===u.id?'on':''}" ${x.st==='s'?'disabled':''}><i class="dot" style="background:${STC[x.st]}"></i>${x.num}</button>`).join('')}</div>
  <ul class="rooms">${rooms.map((r,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i><span>${r[0]}</span><em>${nf(r[3])} × ${nf(r[4])} m</em></li>`).join('')}</ul>
  <div class="links"><button data-lead>Tenho interesse nesta unidade →</button><button id="bcmp">${inC?'Na comparação ✓':'Comparar esta unidade +'}</button><button id="bsim">Simular investimento →</button></div>
- <div class="vbtn" role="tablist">${[['plan','Planta'],['p3d','Planta 3D'],['vista','Vista'],['film','Filme 3D']].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${n}</button>`).join('')}</div>`;
+ <div class="vbtn" role="tablist">${[['plan','Planta'],['p3d','Planta 3D'],['vista','Vista']].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${n}</button>`).join('')}</div>`;
  renderView();
 }
 $('card').addEventListener('click',e=>{
  const s=e.target.closest('[data-sib]');if(s){const u=dev.all.find(x=>x.id===s.dataset.sib);if(u&&u.st!=='s')pickU(u);return}
- const t=e.target.closest('[data-t]');if(t){if(t.dataset.t==='film'){if(cur!==dev)select(dev);location.hash='mapa';setTimeout(playFilm,700);return}tab=t.dataset.t;pickU(selU);if(tab==='p3d')sizeP();return}
+ const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;pickU(selU);if(tab==='p3d')sizeP();return}
  if(e.target.closest('#bcmp')){if(cmp.some(c=>c.id===selU.id))cmp=cmp.filter(c=>c.id!==selU.id);else{if(cmp.length>=3)cmp.shift();cmp.push(selU)}renderCmp();pickU(selU);return}
  if(e.target.closest('#bsim')){loadSim(selU);location.hash='simular'}
 });
@@ -699,21 +700,12 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-lead]')){$('lct
 $('lclose').onclick=()=>modal.classList.remove('on');
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('on')});
 $('lead').addEventListener('submit',e=>{e.preventDefault();$('lmsg').textContent='Protótipo: nada foi enviado. Na versão final, o contato vai para o CRM e para o WhatsApp da equipe.'});
-const secs=['mapa','imoveis','empreendimento','comparar','simular','contato'].map($);
+const secs=['inicio','imoveis','mapa','empreendimento','comparar','simular','contato'].map($);
 addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('prog').style.width=(h>0?y/h*100:0)+'%';$('top').classList.toggle('solid',y>40);let on=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<120)on=s});document.querySelectorAll('.top nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+on.id))},{passive:true});
 
 new IntersectionObserver(es=>{document.querySelector('.wa').style.display=es[0].isIntersecting?'none':''},{threshold:.15}).observe(document.querySelector('.show'));
 /* loop */
-function loop(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;
- if(stageVis){
-  if(fl){fl.t+=dt/fl.dur;const k=ease(Math.min(1,fl.t));C.position.lerpVectors(fl.p0,fl.P,k);ctl.target.lerpVectors(fl.t0,fl.T,k);if(fl.t>=1)fl=null}
-  const ci=$('capi');
-  if(film&&!fl){film.t+=dt;if(ci)ci.style.width=Math.min(100,film.t/2.6*100)+'%';if(film.t>2.6)nextCh()}
-  ctl.update();R.render(S,C);
-  const w=stage.clientWidth,h=stage.clientHeight,sr=stage.getBoundingClientRect(),blk=['head','sel','list'].map($).filter(el=>!el.hidden&&el.offsetParent).map(el=>{const r=el.getBoundingClientRect();return[r.left-sr.left-10,r.top-sr.top-10,r.right-sr.left+10,r.bottom-sr.top+10]});
-  DEVS.forEach(d=>{const el=pinsEl.querySelector(`[data-id="${d.id}"]`);pv.set(d.pos.x,d.h+2,d.pos.z).project(C);const px=(pv.x+1)/2*w,py=(1-pv.y)/2*h;const vis=ok(d)&&pv.z<1&&px>70&&px<w-70&&py>190&&py<h&&!blk.some(([a,b,c,e])=>px>a-80&&px<c+80&&py>b&&py<e+40);el.hidden=!vis;if(vis){el.style.left=px+'px';el.style.top=py+'px'}});
- }
+function loop(){
  if(p3vis&&tab==='p3d'){pc.update();P.render(PS,PC)}
  requestAnimationFrame(loop);
 }
@@ -721,35 +713,17 @@ function loop(now){
 /* ---------- catálogo de imóveis ---------- */
 const BZ={'bc|Centro':[2,'Coração da orla de Balneário Camboriú, com comércio, restaurantes e a maior concentração de prédios altos.'],'bc|Barra Sul':[34,'Ponta sul da orla, mais tranquila, perto da marina e de restaurantes.'],'bc|Pioneiros':[-34,'Trecho norte da orla, mais residencial e silencioso.'],'bc|Praia dos Amores':[-58,'Praia ao norte do centro, entre Balneário Camboriú e Itajaí, com prédios de alto padrão.'],'bc|Nações':[18,'Bairro residencial a poucas quadras da praia, com preço de entrada menor.'],'itj|Praia Brava':[-128,'Praia de Itajaí conhecida pelo surfe e pelo verde, com prédios de alto padrão.'],'itj|Cabeçudas':[-150,'Praia tradicional de Itajaí, com casas e vista para a baía.'],'itj|Fazenda':[-105,'Bairro residencial de Itajaí, perto do centro, com preços menores.'],'itp|Meia Praia':[122,'Principal praia de Itapema, com a orla mais verticalizada da cidade.'],'itp|Centro':[152,'Centro de Itapema, com comércio e serviços a poucas quadras do mar.'],'itp|Morretes':[168,'Bairro ao sul de Itapema, mais tranquilo e com vista para o mar.']};
 const TAGN={churr:'Churrasqueira a carvão',mob:'Mobiliado',pet:'Aceita pet',permuta:'Aceita permuta'};
-const LS=[
-['AL2041','Edifício Solaris','bc','Centro','Apartamento',186,3,3,24,4950000,0,0,'churr mob','Pronto'],
-['AL2077','Residencial Mirante','bc','Barra Sul','Apartamento',142,3,2,18,3290000,3590000,80,'churr pet','Pronto'],
-['AL2105','Torre Oceânica','bc','Centro','Cobertura',412,5,5,41,16900000,0,0,'churr mob permuta','Pronto'],
-['AL2118','Edifício Vento Sul','bc','Pioneiros','Apartamento',128,3,2,12,2480000,0,120,'pet','Pronto'],
-['AL2132','Residencial Coral','bc','Nações','Apartamento',98,2,2,9,1390000,1490000,450,'churr permuta','Pronto'],
-['AL2150','Edifício Âncora','bc','Praia dos Amores','Apartamento',165,3,3,15,3150000,0,60,'churr','Pronto'],
-['AL2167','Le Phare','bc','Barra Sul','Apartamento',238,4,4,36,8900000,9600000,0,'churr mob','Pronto'],
-['AL2189','Edifício Horizonte Azul','bc','Centro','Apartamento',118,3,2,20,2150000,0,200,'mob pet','Pronto'],
-['AL3012','Brava Terrace','itj','Praia Brava','Apartamento',172,3,3,8,4380000,0,90,'churr','Pronto'],
-['AL3027','Villa Cabeçudas','itj','Cabeçudas','Casa',340,4,4,0,6200000,6900000,150,'churr pet permuta','Pronto'],
-['AL3041','Residencial Ipê','itj','Fazenda','Apartamento',92,2,2,11,980000,0,1200,'pet','Pronto'],
-['AL3055','Brava Prime','itj','Praia Brava','Cobertura',298,4,4,14,9800000,0,0,'churr mob','Pronto'],
-['AL3068','Edifício Atol','itj','Praia Brava','Apartamento',84,2,2,6,1850000,1990000,250,'mob','Pronto'],
-['AL4011','Meia Praia Garden','itp','Meia Praia','Apartamento',148,3,2,16,2690000,0,0,'churr','Pronto'],
-['AL4024','Edifício Maresia','itp','Meia Praia','Apartamento',112,3,2,10,1780000,1920000,90,'churr pet','Pronto'],
-['AL4038','Residencial Brisa','itp','Centro','Apartamento',96,2,1,7,1150000,0,300,'mob permuta','Pronto'],
-['AL4052','Sky Morretes','itp','Morretes','Cobertura',264,4,3,22,5400000,0,70,'churr mob','Pronto'],
-['AL4066','Edifício Ondina','itp','Meia Praia','Apartamento',201,4,3,28,4650000,0,0,'churr','Pronto'],
-['AL5003','Maré Alta Residence','bc','Barra Sul','Apartamento',154,3,2,22,5050000,0,0,'churr','Na planta','mare'],
-['AL5011','Meia Praia Sky','itp','Meia Praia','Apartamento',216,4,3,31,4950000,0,0,'churr','Na planta','meia'],
-['AL5019','Brava Horizonte','itj','Praia Brava','Apartamento',154,3,2,14,3480000,0,60,'churr','Na planta','brava'],
-['AL5024','Porto Sereno','itp','Centro','Apartamento',154,3,2,19,2780000,2950000,150,'churr permuta','Na planta','ser']
-].map(([code,bld,city,bairro,type,area,suites,vagas,floor,price,old,dist,tg,phase,dv],i)=>{
- const tags=tg.split(' '),d=dv?DEVS.find(x=>x.id===dv):null,fm=dist===0,qm=dist>0&&dist<=100,vm=fm||(floor>=10&&dist<=200)||type==='Casa'&&dist<=150;
- const l={code,bld,city,bairro,type,area,suites,vagas,floor,price,old,dist,tags,phase,dev:d,i,seed:1+i*97,fm,qm,vm,down:old>price?old-price:0};
+const IMG="https://imobillesite.s3.sa-east-1.amazonaws.com/real-estates-photo/",U=s=>s.startsWith("http")?s:IMG+s;
+const LSRAW=[["IM84378", "Edifício One Tower", "bc", "Barra Sul", "Apartamento", 196, 4, 3, 28, 14490000.0, 0, 0, "mob permuta pet", "Pronto", "", 1, 1, "O MAIS ALTO DA AVENIDA ATLÂNTICA! - Apartamento mobiliado e equipado no icônico Edifício One Tower, em Balneário Camboriú, com 196,13 m² de área privativa. Conta com 04 suítes, sendo 01 máster de frente para o mar, lavabo social, living para 02 ambientes, todo em pele de vidro, com espaço grill e uma vista simplesmente deslumbrante para o mar e para a cidade. Cozinha integrada, área de serviço, dependência com banheiro e 03 vagas de garagem completam este imóvel exclusivo.", "July2026/thumb-one-tower-36-1750080152-1783382040.webp", ["June2025/one-tower-36-1750080152.webp", "June2025/one-tower-31-1750080151.webp", "June2025/one-tower-38-1750080153.webp", "June2025/one-tower-32-1750080152.webp", "June2025/one-tower-29-1750080163.webp", "June2025/one-tower-25-1750080162.webp", "June2025/one-tower-28-1750080163.webp", "June2025/one-tower-33-1750080152.webp", "June2025/one-tower-41-1750080153.webp"]], ["IM70397", "Edifício Malibu", "bc", "Barra Sul", "Apartamento", 155, 3, 1, 14, 3890000.0, 3900000.0, 250, "mob", "Pronto", "", 1000, 1, "FRENTE PARA O MAR COM VISTA DAS SUÍTES – Viva o privilégio de acordar com o som do mar e uma vista deslumbrante em todos os ambientes íntimos. Apresentamos este elegante apartamento no Edifício Malibu, localizado na icônica Avenida Atlântica, em Balneário Camboriú. Com aproximadamente 155 m² privativos, o imóvel é totalmente mobiliado e decorado, oferecendo conforto, sofisticação e praticidade em cada detalhe. O apartamento conta com 03 suítes, todas com vista para o mar, cozinha funcional, amplo living integrado, lavabo, sacada e 01 vaga de garagem.", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/June2026/thumb-img-73-13-1665769921-1782833355.jpg", ["https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/October2022/img-73-13-1665769921.jpg", "January2026/malibu0005-1767989158.jpg", "January2026/malibu0000-1767989153.jpg", "January2026/malibu0002-1767989155.jpg", "January2026/malibu0004-1767989157.jpg", "January2026/malibu0001-1767989154.jpg", "January2026/malibu0003-1767989157.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/October2022/img-100-1-1665769925.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/October2022/img-96-2-1665769924.jpg"]], ["IM20680", "Marabella Tower", "bc", "Centro", "Apartamento", 112, 3, 3, 18, 1990000.0, 2400000.0, 600, "churr mob", "Pronto", "", 1000, 9000, "OPORTUNIDADE – Apartamento mobiliado no Edifício Marabella em Balneário Camboriú com 112m² privativos, 03 suítes, lavabo social, living integrado com sala de estar e sala de jantar, cozinha com churrasqueira à carvão, área de serviço e 03 vagas de garagem individuais e lado a lado, ideal para quem busca praticidade, conforto e ambientes cuidadosamente integrados para viver momentos extraordinários.", "December2026/thumb-marbella0001-1796129148.jpg", ["December2026/marbella0001-1796129148.jpg", "December2026/marbella0022-1796129145.jpg", "December2026/marbella0027-1796129147.jpg", "December2026/marbella0000-1796129148.jpg", "December2026/marbella0018-1796129143.jpg", "December2026/marbella0023-1796129145.jpg", "December2026/marbella0024-1796129146.jpg", "December2026/marbella0016-1796129143.jpg", "December2026/marbella0015-1796129142.jpg"]], ["IM88461", "Edifício Lorena Cristina", "bc", "Centro", "Apartamento", 130, 3, 3, 12, 3590000.0, 0, 600, "churr mob", "Pronto", "", 0, 0, "PRONTO PARA MORAR- Apartamento no Edifício Lorena Cristina , em Balneário Camboriú , com 130m² de área privativa, f inamente mobiliado e decorado. O imóvel conta com 03 suítes, lavabo, living integrado com sala de estar, sala de jantar e uma elegante cozinha gourmet com churrasqueira a carvão, além de área de serviço e 03 vagas de garagem. O empreendimento oferece uma área de lazer completa, com piscina, salão de festas, espaço gourmet, academia, cinema, spa, sala de jogos e uma agradável área externa com deck, proporcionando momentos de bem-estar, lazer e conforto para toda a família.", "July2026/thumb-lorena-cristina-14-1749491407-1783381909.webp", ["June2025/lorena-cristina-14-1749491407.webp", "June2025/lorena-cristina-8-1749491403.webp", "June2025/lorena-cristina-15-1749491410.webp", "June2025/lorena-cristina-2-1749491399.webp", "June2025/lorena-cristina-1-1749491398.webp", "June2025/lorena-cristina-12-1749491406.webp", "June2025/lorena-cristina-4-1749491401.webp", "June2025/lorena-cristina-11-1749491405.webp", "June2025/lorena-cristina-16-1749491411.webp"]], ["IM99416", "Edifício Costa Esmeralda Residence", "bc", "Pioneiros", "Apartamento", 136, 4, 2, 16, 2590000.0, 2600000.0, 600, "churr mob", "Pronto", "", 900, 0, "MOBILIADO E DECORADO - Apartamento no Edifício Costa Esmeralda em Balneário Camboriú com 136.69 m² de área privativa, 04 suítes, lavabo social, amplo living integrado com sala de estar e sala de jantar, cozinha e espaço gourmet integrados com churrasqueira à carvão, área de serviço e 02 vagas de garagem. Empreendimento com área de lazer completa: salão de festas, piscina com deck amplo, quiosque gourmet, sauna, brinquedoteca, salão de jogos, coworking space. Sistema de energia fotovoltaica, reaproveitamento de água pluvial, sistema de descarte de óleo de cozinha.", "November2026/thumb-logo-recuperado0008-1793975244.jpg", ["November2026/logo-recuperado0008-1793975244.jpg", "November2026/logo-recuperado0011-1793975245.jpg", "November2026/logo-recuperado0015-1793975246.jpg", "November2026/logo-recuperado0009-1793975244.jpg", "November2026/logo-recuperado0010-1793975245.jpg", "November2026/logo-recuperado0014-1793975246.jpg", "November2026/logo-recuperado0016-1793975247.jpg", "November2026/logo-recuperado0012-1793975245.jpg", "November2026/logo-recuperado0007-1793975255.jpg"]], ["IM87945", "Torre Auris Residenze", "bc", "Centro", "Apartamento", 187, 3, 3, 30, 4200000.0, 0, 600, "", "Na planta", "dez/2030", 0, 0, "EXCLUSIVIDADE E CONFORTO : O Lar dos seus sonhos espera por você! Se você deseja viver com luxo, sofisticação e conforto em um dos endereços mais desejados de Balneário Camboriú, chegou a sua oportunidade. No Auris Residenziale, cada detalhe foi pensado para proporcionar o máximo de bem-estar, aliando modernidade e consciência ambiental. Este apartamento exclusivo conta com 187,69m² de área privativa, um design elegante e espaçoso, 03 suítes, incluindo 01 máster para momentos de puro relaxamento, 04 banheiros, cozinha moderna, ampla sala de estar e jantar, área de serviço e 03 vagas de garagem.", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/July2026/thumb-logo0008-1743174023-1783378086.jpg", ["https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/March2025/logo0008-1743174023.jpg", "March2025/auriss0001-1743447760.jpg", "March2025/auriss0000-1743447761.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/March2025/logo0019-1743174028.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/March2025/logo0009-1743174023.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/March2025/logo0010-1743174024.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/March2025/logo0011-1743174024.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/March2025/logo0020-1743174028.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/March2025/logo0012-1743174025.jpg"]], ["IM56678", "Edifício Cosmos", "bc", "Centro", "Apartamento", 230, 4, 1, 40, 7000000.0, 0, 600, "mob", "Na planta", "dez/2028", 1, 1, "MOBILIADO, PRONTO PARA MORAR, FRENTE MAR - Apartamento ANDAR ALTO no Edifício Cosmos em Balneário Camboriú com 230m² privativos, 04 suítes sendo 01 suíte master com banheira de hidromassagem, living integrado com sala de estar e sala de jantar, cozinha, sacada integrada com churrasqueira, área de serviço e 01 vaga de garagem. Empreendimento com área de lazer completa, localizado na Avenida Atlântica, no Centro, próximo aos principais pontos comerciais e de lazer.", "July2026/thumb-img-20241217-wa0021-1734443250-1783377556.jpg", ["December2024/img-20241217-wa0021-1734443250.jpg", "December2024/img-20241217-wa0010-1734443086.jpg", "December2024/img-20241217-wa0017-1734443088.jpg", "December2024/img-20241217-wa0011-1734443087.jpg", "December2024/img-20241217-wa0018-1734443088.jpg", "December2024/img-20241217-wa0023-1734443089.jpg", "December2024/img-20241217-wa0024-1734443090.jpg", "December2024/img-20241217-wa0025-1734443091.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2024/cosmos-21-1712157416.webp"]], ["IM01998", "Edifício La Vie", "bc", "Barra Sul", "Apartamento", 145, 3, 2, 20, 2650000.0, 2700000.0, 600, "", "Na planta", "dez/2026", 1200, 0, "ÓTIMA OPORTUNIDADE - Apartamento no Edifício La Vie em Balneário Camboriú com 145m² privativos, 04 dormitórios sendo 03 suites, banheiro social, living integrado com sala de estar e sala de jantar, cozinha, sacada integrada com churrasqueira, área de serviço e 02 vagas de garagem, um imóvel que reúne conforto, exclusividade e qualidade de vida em um dos destinos mais desejados do litoral catarinense.", "August2026/thumb-la-vie0010-1787769761.jpg", ["August2026/la-vie0010-1787769761.jpg", "August2026/la-vie0014-1787769763.jpg", "August2026/la-vie0015-1787769763.jpg", "August2026/la-vie0013-1787769762.jpg", "August2026/la-vie0012-1787769762.jpg", "August2026/la-vie0009-1787769760.jpg", "August2026/la-vie0008-1787769760.jpg", "August2026/la-vie0011-1787769762.jpg", "August2026/la-vie0007-1787769759.jpg"]], ["IM81001", "Edifício Kirra Residence", "bc", "Centro", "Cobertura", 220, 4, 3, 24, 4500000.0, 0, 600, "", "Pronto", "", 870, 3000, "OPORTUNIDADE / COBERTURA DUPLEX NOVA NO CENTRO - Cobertura Duplex no Edifício Kirra em Balneário Camboriú com 220m² privativos, 04 suítes sendo 01 suíte master com sala de banho, lavabo social, área social integrada com sala de estar e jantar, ampla cozinha, espaço gourmet, deck com piscina e terraço descoberto, área de serviço e 03 vagas de garagem. Empreendimento entregue em 2022, com área de lazer completa, piscina, salão de festas, espaço gourmet, academia, área externa com deck e sala multimídia. Localizado no Centro/Norte, em região calma com acesso as principais vias de Balneário Camboriú.", "June2026/thumb-kirra0027-1780504725.jpg", ["June2026/kirra0027-1780504725.jpg", "June2026/kirra0026-1780504724.jpg", "June2026/kirra0025-1780504724.jpg", "June2026/kirra0021-1780504722.jpg", "June2026/kirra0023-1780504723.jpg", "June2026/kirra0024-1780504724.jpg", "June2026/kirra0020-1780504722.jpg", "June2026/kirra0022-1780504723.jpg", "June2026/kirra0009-1780504718.jpg"]], ["IM72652", "Brava Dreams", "itj", "Praia Brava", "Cobertura", 240, 3, 3, 22, 10900000.0, 14000000.0, 0, "churr permuta", "Pronto", "", 0, 0, "FRENTE MAR - Esta impressionante cobertura duplex de 240 m² na Praia Brava oferece o equilíbrio perfeito entre luxo , privacidade e conforto . O imóvel dispõe de três amplas suítes, incluindo uma máster com hidromassagem, além de um living integrado que conecta estar, jantar e cozinha americana. Seu grande destaque é o terraço privativo, composto por piscina e varanda com churrasqueira a carvão, proporcionando uma experiência única de lazer com vista total para o mar . O empreendimento foi concebido para entregar máxima exclusividade e sofisticação em um projeto de altíssimo padrão .", "November2026/thumb-logo0003-1793904370.jpg", ["November2026/logo0003-1793904370.jpg", "November2026/logo0007-1793904372.jpg", "November2026/logo0006-1793904372.jpg", "November2026/logo0001-1793904369.jpg", "November2026/logo0005-1793904371.jpg", "November2026/logo0002-1793904370.jpg", "November2026/logo0015-1793904375.jpg", "November2026/logo0017-1793904368.jpg", "November2026/logo0000-1793904369.jpg"]], ["IM58455", "Edifício Horizon Luxury Residences", "itj", "Praia Brava", "Cobertura", 334, 4, 4, 26, 10900000.0, 13600000.0, 600, "", "Pronto", "", 0, 0, "VISTA MAR DEFINITIVA- Apresentamos esta cobertura no Edifício Horizon Luxury Residences , disponível para venda na quadra do mar da Praia Brava. Desfrute de uma vista de tirar o fôlego em uma das regiões mais desejadas do litoral catarinense. O imóvel oferece 04 suítes espaçosas, acabamentos de altíssimo padrão e um projeto arquitetônico que valoriza cada detalhe do viver bem. O empreendimento foi planejado para proporcionar conforto, sofisticação e integração perfeita entre os ambientes internos e a paisagem natural.", "July2026/thumb-horizon0029-1774981818-1783389832.jpg", ["March2026/horizon0029-1774981818.jpg", "March2026/horizon0006-1774981810.jpg", "March2026/horizon0014-1774981813.jpg", "March2026/horizon0008-1774981810.jpg", "March2026/horizon0000-1774981807.jpg", "March2026/horizon0025-1774981817.jpg", "March2026/horizon0027-1774981818.jpg", "March2026/horizon0024-1774981816.jpg", "March2026/horizon0020-1774981815.jpg"]], ["IM89994", "Edifício Brava Aikon", "itj", "Praia Brava", "Apartamento", 162, 3, 2, 15, 3990000.0, 0, 250, "churr", "Pronto", "", 0, 0, "VIVA A PRAIA BRAVA DO JEITO QUE VOCÊ SEMPRE SONHOU - Apartamento no Edifício Brava Aikon na Praia Brava em Itajaí, com 164m² de área privativa e pé direito de 3,20 metros. O móvel possuí 03 suítes, amplo living integrado com fechamento em esquadrias Weiko do piso ao teto, com sala de estar, jantar e cozinha , com ampla sacada em L, espaço gourmet com churrasqueira à carvão, lavabo, ampla área de serviço com sacada e 02 vagas de garagem lado a lado. Este empreendimento foi entregue em 2026, conta com alto padrão de acabamento e a sofisticação do estilo contemporâneo.", "July2026/thumb-logo-recuperado-recuperado0010-1784833637.jpg", ["July2026/logo-recuperado-recuperado0010-1784833637.jpg", "July2026/logo-recuperado-recuperado0013-1784833634.jpg", "July2026/logo-recuperado-recuperado0006-1784833618.jpg", "July2026/logo-recuperado-recuperado0008-1784833635.jpg", "July2026/logo-recuperado-recuperado0007-1784833635.jpg", "July2026/logo-recuperado-recuperado0005-1784833621.jpg", "July2026/logo-recuperado-recuperado0012-1784833639.jpg", "July2026/logo-recuperado-recuperado0000-1784833619.jpg", "July2026/logo-recuperado-recuperado0015-1784833664.jpg"]], ["IM74389", "Edifício Brava Beach Corais", "itj", "Praia Brava", "Apartamento", 200, 3, 4, 12, 7900000.0, 0, 0, "mob", "Pronto", "", 2800, 0, "PRONTO PARA MORAR - Apartamento no Edifício Brava Beach Corais na Praia Brava em Itajaí com 200m² privativos, mobiliado, decorado e equipado, 03 suítes sendo 01 suíte master com banheira de hidromassagem e sacada privativa, amplo living integrado com sala de estar, sala de jantar e cozinha gourmet, sacada, área de serviço, dependência de empregada adaptada para hóspedes e 04 vagas de garagem. Empreendimento com área de lazer.", "January2025/thumb-brava-beach-16-1736796557.webp", ["January2025/brava-beach-16-1736796557.webp", "January2025/brava-beach-9-1736796551.webp", "January2025/brava-beach-10-1736796551.webp", "January2025/brava-beach-13-1736796551.webp", "January2025/brava-beach-5-1736796554.webp", "January2025/brava-beach-14-1736796556.webp", "January2025/brava-beach-17-1736796557.webp", "January2025/brava-beach-6-1736796555.webp", "January2025/brava-beach-15-1736796552.webp"]], ["IM73962", "Edifício Sky Brava", "itj", "Praia Brava", "Apartamento", 80, 2, 2, 20, 1480000.0, 1600000.0, 250, "churr", "Pronto", "", 0, 0, "VIVA COM UMA VISTA DESLUMBRANTE, TODOS OS DIAS! – Apresentamos este excelente apartamento no Edifício Sky Brava , situado em uma das regiões mais desejadas da Praia Brava. Com 80m² de área privativa, o imóvel oferece 02 suítes, lavabo, living integrado, sala de estar e jantar integradas, sacada com churrasqueira a carvão e duas vagas de garagem. Projetado para entregar bem-estar, conforto e uma experiência de moradia única, o empreendimento reúne uma ampla estrutura de lazer , com mais de vinte ambientes pensados para diferentes estilos de vida.", "July2026/thumb-logo0017-1784235832.jpg", ["July2026/logo0017-1784235832.jpg", "July2026/logo0014-1784235831.jpg", "July2026/logo0019-1784235833.jpg", "July2026/logo0018-1784235833.jpg", "July2026/logo0023-1784235825.jpg", "July2026/logo0000-1784235825.jpg", "July2026/logo0010-1784235829.jpg", "July2026/logo0020-1784235833.jpg", "July2026/logo0008-1784235828.jpg"]], ["IM03421", "Edifício Lotisa Classic", "itj", "Fazenda", "Apartamento", 132, 3, 3, 14, 2968000.0, 3021000.0, 80, "churr mob", "Pronto", "", 1600, 0, "SOFISTICAÇÃO E CONFORTO- Viva a exclusividade de um apartamento finamente mobiliado , decorado e com uma vista simplesmente deslumbrante entre o rio e o mar. À venda no Lotisa Classic, em Itajaí, este imóvel oferece 132m² de área privativa, com acabamento impecável e alto padrão. São 03 suítes, lavabo, living integrado com sala de estar, jantar e cozinha, além de uma ampla sacada gourmet com churrasqueira a carvão, perfeita para receber amigos e desfrutar da paisagem.", "July2026/thumb-logo0008-1748455223-1783381673.jpg", ["May2025/logo0008-1748455223.jpg", "May2025/logo0015-1748455225.jpg", "May2025/logo0014-1748455225.jpg", "May2025/logo0013-1748455224.jpg", "November2025/imagem-do-whatsapp-de-2025-11-03-as-15-1762196489.55", "May2025/logo0022-1748455220.jpg", "May2025/logo0020-1748455219.jpg", "May2025/logo0012-1748455224.jpg", "May2025/logo0010-1748455223.jpg"]], ["IM62940", "Art Tower Home Club", "itj", "Centro", "Apartamento", 68, 2, 1, 25, 990000.0, 0, 600, "churr", "Na planta", "dez/2028", 0, 0, "PRÉ-LANÇAMENTO EM ITAJAÍ / ENTREGA DEZEMBRO 2027 – Apartamento no Edifício Art Tower Home Club em Itajaí, com 66m² privativos, 01 suíte + 01 dormitório, living integrado com sala de jantar e cozinha, sacada com churrasqueira a carvão e 01 vaga de garagem.", "July2026/thumb-logo-1765195841-1783385819.jpg", ["December2025/logo-1765195841.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2023/layout-fotos-site-10000-1681237570-1681393686.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2023/layout-fotos-site-10001-1681237570-1681393686.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2024/imagens-site-50000-1712603639.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2024/imagens-site-50001-1712603639.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2024/imagens-site-50002-1712603640.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2024/imagens-site-50003-1712603640.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2024/imagens-site-50004-1712603641.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/April2024/imagens-site-50005-1712603642.jpg"]], ["IM08123", "Edifício La Rivière", "itp", "Meia Praia", "Apartamento", 187, 3, 4, 20, 7490000.0, 0, 0, "churr mob permuta", "Pronto", "", 800, 3000, "ALTO PADRÃO A POUCO METROS DO MAR - Descubra o privilégio de viver em um dos empreendimentos mais sofisticados de Itapema. Localizado no exclusivo bairro Centro, o Edifício La Riviere oferece um apartamento com 187 m² privativos, onde cada detalhe foi pensado para garantir conforto, elegância e funcionalidade.", "July2026/thumb-img-4531-1758911597-1783384298.jpg", ["September2025/img-4531-1758911597.jpg", "September2025/img-4532-1758911597.jpg", "September2025/img-4552-1758911599.jpg", "September2025/img-4534-1758911598.jpg", "September2025/img-4559-1758911608.jpg", "September2025/img-4562-1758911601.jpg", "September2025/img-4563-1758911609.jpg", "September2025/img-4565-1758911601.jpg", "September2025/img-4547-1758911608.jpg"]], ["IM54974", "Edifício 143 Mayfair Home Boutique", "itp", "Centro", "Apartamento", 150, 4, 3, 17, 3700000.0, 4200000.0, 80, "", "Pronto", "", 0, 0, "ÓTIMA OPORTUNIDADE - Conheça esse lindo apartamento no edifício 143 Mayfair , em Itapema. Sofisticado, bem localizado e pronto para morar . O imóvel conta com 4 suítes, sala de estar e jantar ampla integrada à cozinha, área de serviço, lavabo e sacada com vista para o mar, trazendo conforto, amplitude e uma excelente iluminação natural. Possui acabamento de alto padrão , pisos em porcelanato, além de uma planta inteligente e bem distribuída que valoriza cada ambiente.", "October2026/thumb-img-2374-1792432177.jpg", ["October2026/img-2374-1792432178.jpg", "October2026/img-2405-1792432185.jpg", "October2026/img-2364-1792432167.jpg", "October2026/img-2404-1792432174.jpg", "October2026/img-2365-1792432175.jpg", "October2026/img-2407-1792432186.jpg", "October2026/img-2366-1792432168.jpg", "October2026/img-2363-1792432167.jpg", "October2026/img-2368-1792432176.jpg"]], ["IM13706", "Edifício Lumière Residence", "itp", "Estreito", "Apartamento", 186, 4, 3, 19, 11300000.0, 0, 80, "churr mob", "Pronto", "", 0, 0, "FINAMENTE MOBILIADO FRENTE MAR - Apartamento mobiliado no Edifício Lumière Residence em Itapema com 186m² privativos, 04 suítes sendo 01 suíte master com banheira de hidromassagem, lavabo social, living integrado com sala de estar e sala de jantar, cozinha, churrasqueira a carvão, área de serviço e 03 vagas de garagem. Com localização privilegiada e acesso fácil pela BR 101, pertencente à região da Costa Esmeralda, Itapema e seu cenário paradisíaco contrasta com a grande movimentação de visitantes, especialmente no verão, atraídos pelas belezas naturais e atividades aqui desenvolvidas.", "July2026/thumb-logo0005-1777311518-1783390555.jpg", ["April2026/logo0005-1777311518.jpg", "April2026/logo0006-1777311510.jpg", "April2026/logo0015-1777311514.jpg", "April2026/logo0004-1777311517.jpg", "April2026/logo0012-1777311513.jpg", "April2026/logo0017-1777311509.jpg", "April2026/logo0003-1777311517.jpg", "April2026/logo0008-1777311511.jpg", "April2026/logo0001-1777311516.jpg"]], ["IM04723", "Condomínio Pátio Estaleiro", "bc", "Praia do Estaleiro", "Casa", 298, 4, 2, 0, 6890000.0, 0, 300, "", "Pronto", "", 0, 0, "CASA DE ALTO PADRÃO- Apresentamos esta incrível Casa Atlântica no Condomínio Pátio Estaleiro. Pronta para morar, a residência conta com 349,02 m² de área total e 298,89 m² de área privativa, bem distribuídas para oferecer o máximo em conforto, elegância e funcionalidade. Com acabamento em gesso, acessibilidade para PNE e alto padrão de construção, o imóvel dispõe de 04 suítes, 05 banheiros, living espaçoso, sala de estar, sala de jantar, lavabo, varanda, varanda gourmet com churrasqueira, adega e piscina privativa com deck.", "July2026/thumb-logo0000-1754049903-1783382860.jpg", ["August2025/logo0000-1754049903.jpg", "August2025/logo0005-1754049905.jpg", "August2025/logo0008-1754049906.jpg", "August2025/logo0009-1754049907.jpg", "August2025/logo0007-1754049906.jpg", "August2025/logo0010-1754049907.jpg", "August2025/logo0002-1754049904.jpg", "August2025/logo0004-1754049905.jpg", "https://imobillesite.s3.sa-east-1.amazonaws.com/ventures-photo/September2022/automacao-nova-20006-1664469217.jpg"]], ["IM73959", "Condomínio Riverside", "itj", "Rio do Meio", "Casa", 396, 3, 4, 0, 6900000.0, 0, 3000, "permuta", "Pronto", "", 3003, 0, "MORE COM REQUINTE E PRIVACIDADE - Esta espetacular casa no Condomínio Riverside de alto padrão possui 515 m² de área construída, combinando sofisticação e acabamentos em madeira nobre(cumaru), além de esquadrias em PVC acústico e portas trada. O pavimento superior reserva o aconchego e um refugio privativo , dispondo de três suítes com sacada, sendo uma máster com closet e banheiro duplo, acompanhadas por uma sala íntima ideal para escritório.", "September2026/thumb-logo-recuperado0002-1790107389.jpg", ["September2026/logo-recuperado0002-1790107389.jpg", "September2026/logo-recuperado0001-1790107301.jpg", "September2026/logo-recuperado0021-1790107309.jpg", "September2026/logo-recuperado0000-1790107313.jpg", "September2026/logo-recuperado0029-1790107312.jpg", "September2026/logo-recuperado0030-1790107312.jpg", "September2026/logo-recuperado0026-1790107311.jpg", "September2026/logo-recuperado0028-1790107312.jpg", "September2026/logo-recuperado0027-1790107311.jpg"]], ["IM49121", "Condomínio Bella Vista Residence Club", "bc", "Barra", "Casa", 1034, 4, 3, 0, 29990000.0, 34000000.0, 1200, "mob", "Pronto", "", 1, 1, "PROJETO EXCLUSIVO CASA NO MORRO COM VISTA MAR - Casa no Condomínio Bella Vista em Balneário Camboriú com 1.034m² privativos,04 suítes sendo 01 master com closet, todos os móveis assinados, eletrodomésticos importados e toda automatizada, sala de estar, sala de jantar, cozinha, área gourmet com churrasqueira, conta ainda com área externa com jacuzi, lareira, pub, adega, ampla sala de jogos. varanda com vista mar, piscina, despensa, área de serviço e 03 vagas de garagem com carregador elétrico.", "July2026/thumb-bella-vista-72-1754918766-1783383082.webp", ["August2025/bella-vista-72-1754918766.webp", "August2025/bella-vista-74-1754918767.webp", "August2025/bella-vista-8-1754918768.webp", "August2025/bella-vista-10-1754918769.webp", "August2025/bella-vista-34-1754918771.webp", "August2025/bella-vista-27-1754918770.webp", "August2025/bella-vista-77-1754918767.webp", "August2025/bella-vista-73-1754918767.webp", "August2025/bella-vista-12-1754918769.webp"]]];
+const BZX={'bc|Praia do Estaleiro':[70,'Praia mais reservada ao sul de Balneário Camboriú, com condomínios de casas de alto padrão.'],'bc|Barra':[44,'Bairro na entrada sul da cidade, com condomínios nas encostas e vista para a orla.'],'itj|Centro':[-165,'Centro de Itajaí, perto do porto, com comércio e serviços.'],'itj|Rio do Meio':[-172,'Bairro residencial de Itajaí com condomínios fechados de casas.'],'itp|Estreito':[108,'Ponta norte de Itapema, entre Balneário Camboriú e a Meia Praia, com prédios de alto padrão.']};
+Object.assign(BZ,BZX);
+const LS=LSRAW.map(([code,bld,city,bairro,type,area,suites,vagas,floor,price,old,dist,tg,phase,del,cond,iptu,desc,th,ims],i)=>{
+ if(code==='IM56678')dist=0;if(code==='IM58455')dist=80;
+ const tags=tg?tg.split(' '):[],fm=dist===0,qm=dist>0&&dist<=100,vm=fm||dist<=250||type==='Casa'&&dist<=1200;
+ const l={code,bld,city,bairro,type,area,suites,vagas,floor,price,old,dist,tags,phase,del,dev:null,i,seed:1+i*97,fm,qm,vm,down:old>price?old-price:0,cond:cond>100?cond:0,desc,th,ims,yrs:del?Math.max(0,+del.slice(-4)-2026):0};
  l.chips=[fm&&'fm',qm&&'qm',vm&&'vm',tags.includes('churr')&&'churr',tags.includes('mob')&&'mob',tags.includes('permuta')&&'permuta',l.down&&'down',tags.includes('pet')&&'pet'].filter(Boolean);
- l.del=d?d.del:'';l.yrs=d?d.yrs:0;l.title=type==='Casa'?bld:`${bld}, ${floor}º andar`;
- return l});
+ l.title=bld;return l});
+
 const CH=[['fm','Frente mar'],['qm','Quadra mar'],['vm','Vista mar'],['churr','Churrasqueira a carvão'],['mob','Mobiliado'],['permuta','Aceita permuta'],['down','Abaixo do preço'],['pet','Aceita pet'],['fav','Meus favoritos']];
 let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('altamar-favs')||'[]'))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('altamar-favs',JSON.stringify([...favs]))}catch(e){}};
@@ -771,11 +745,10 @@ function svgFachada(seed){const p='g'+(uid++);let s=seed;const r=()=>(s=s*16807%
  [[40,0],[330,1]].forEach(([x,f])=>{g+=`<line x1="${x}" y1="300" x2="${x+(f?-6:6)}" y2="214" stroke="#141210" stroke-width="5"/>`;for(let a=0;a<7;a++){const an=-2.6+a*.6;g+=`<path d="M${x+(f?-6:6)} 214 q${Math.cos(an)*22} ${Math.sin(an)*22-6} ${Math.cos(an)*40} ${Math.sin(an)*30+12}" stroke="#141210" stroke-width="4" fill="none"/>`}});
  return g+'</svg>'}
 const lType=l=>l.area<170?'A':l.area<260?'B':'C';
-const cover=l=>[()=>svgVista(l.seed,l.i%2?'tarde':'manha'),()=>svgRoom(l.seed,false),()=>svgFachada(l.seed),()=>svgRoom(l.seed,true)][l.i%4]();
 const fmtDist=l=>l.dist===0?'Frente mar':`${l.dist} m da praia`;
 function card(l){
  const tg=[l.fm?'Frente mar':l.qm?'Quadra mar':'',l.phase==='Na planta'?'Na planta '+l.del.slice(-4):'',l.down?'Abaixo do preço':''].filter(Boolean).slice(0,2);
- return `<article class="lc" data-l="${l.code}" tabindex="0" aria-label="${l.title}"><div class="ph">${cover(l)}<div class="tg">${tg.map(t=>`<span>${t}</span>`).join('')}</div><button class="fav" data-fav="${l.code}" aria-pressed="${favs.has(l.code)}" aria-label="Favoritar"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="${favs.has(l.code)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6"/></svg></button></div><span class="cap">${l.bairro} · ${CITY[l.city]}</span><h3>${l.title}</h3><div class="mt">${l.type} · ${l.area} m² · ${l.suites} suítes · ${l.vagas} vagas · ${fmtDist(l)}</div><div class="pr"><b>${mi(l.price)}</b>${l.down?`<span class="old">${mi(l.old)}</span><span class="dn">▼ ${brl(l.down)}</span>`:''}<span class="small" style="margin-left:auto">${l.code}</span></div></article>`;
+ return `<article class="lc" data-l="${l.code}" tabindex="0" aria-label="${l.title}"><div class="ph"><img src="${U(l.th)}" alt="" loading="lazy"><div class="tg">${tg.map(t=>`<span>${t}</span>`).join('')}</div><button class="fav" data-fav="${l.code}" aria-pressed="${favs.has(l.code)}" aria-label="Favoritar"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="${favs.has(l.code)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6"/></svg></button></div><span class="cap">${l.bairro} · ${CITY[l.city]}</span><h3>${l.title}</h3><div class="mt">${l.type} · ${l.area} m² · ${l.suites} ${l.suites===1?'suíte':'suítes'} · ${l.vagas} ${l.vagas===1?'vaga':'vagas'} · ${fmtDist(l)}</div><div class="pr"><b>${mi(l.price)}</b>${l.down?`<span class="old">${mi(l.old)}</span><span class="dn">▼ ${brl(l.down)}</span>`:''}<span class="small" style="margin-left:auto">${l.code}</span></div></article>`;
 }
 function renderGrid(){
  let r=LS.filter(l=>{
@@ -827,7 +800,7 @@ const lDia=l=>(400+l.suites*250)*(l.fm?1.25:l.qm?1.1:1)*(l.city==='bc'?1.1:1);
 function openL(code){
  const l=LS.find(x=>x.code.toLowerCase()===code);if(!l)return;curL=l;mtab='fotos';
  const t=lType(l),feat=['Living integrado',l.tags.includes('churr')&&'Sacada com churrasqueira a carvão','Lavabo','Área de serviço',l.vm&&'Vista mar',l.tags.includes('mob')&&'Mobiliado e equipado'].filter(Boolean),bld=['Piscina','Academia','Salão de festas','Espaço gourmet','Portaria 24 horas','Gerador'];
- const desc=`${l.type} com ${l.area} m² privativos${l.floor?` no ${l.floor}º andar`:''} do ${l.bld}, em ${l.bairro}. ${l.suites} suítes e ${l.vagas} vagas${l.tags.includes('churr')?', sacada com churrasqueira a carvão':''}${l.tags.includes('mob')?', entregue mobiliado':''}. ${l.fm?'Frente mar, com vista permanente para a praia.':l.qm?'Quadra mar, a poucos passos da areia.':`A ${l.dist} metros da praia.`}${l.phase==='Na planta'?` Revenda de unidade na planta, com entrega em ${l.del}.`:''}`;
+ const desc=l.desc||`${l.type} com ${l.area} m² privativos${l.floor?` no ${l.floor}º andar`:''} do ${l.bld}, em ${l.bairro}. ${l.suites} suítes e ${l.vagas} vagas${l.tags.includes('churr')?', sacada com churrasqueira a carvão':''}${l.tags.includes('mob')?', entregue mobiliado':''}. ${l.fm?'Frente mar, com vista permanente para a praia.':l.qm?'Quadra mar, a poucos passos da areia.':`A ${l.dist} metros da praia.`}${l.phase==='Na planta'?` Revenda de unidade na planta, com entrega em ${l.del}.`:''}`;
  $('lstin').innerHTML=`<div class="lbar"><button class="lnk" id="lback">← Voltar<span class="hm"> aos imóveis</span></button><span class="cap">${l.code}</span><div class="sp"><button class="fav" style="position:static" data-lfav aria-pressed="${favs.has(l.code)}" aria-label="Favoritar"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="${favs.has(l.code)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="pill" id="lshare" style="min-height:40px;padding:0 18px">Compartilhar</button></div></div>
  <div class="media" id="media"></div>
  <div class="mtabs" role="tablist">${[['fotos','Fotos'],['planta','Planta'],['vista','Vista do andar'],['mapa','Mapa'],['rua','Rua'],['bairro','Bairro']].map(([k,n])=>`<button role="tab" data-m="${k}" aria-selected="${k==='fotos'}">${n}</button>`).join('')}</div>
@@ -839,19 +812,19 @@ function openL(code){
  <span class="cap">No edifício</span><ul class="feat">${bld.map(f=>`<li>${f}</li>`).join('')}</ul>
  ${l.dev?`<button class="pill" id="lshow">Ver o ${l.dev.name} no showroom 3D</button>`:''}</div>
  <aside class="side"><span class="cap">Valor</span><div class="big1">${mi(l.price)}</div>${l.down?`<span class="old">${mi(l.old)}</span> <span class="dn">▼ ${brl(l.down)} abaixo do preço anterior</span>`:''}
- <div style="margin-top:16px"><div class="row"><span>Preço por m²</span><span>${brl(l.price/l.area)}</span></div><div class="row"><span>Condomínio e IPTU (est.)</span><span>${brl(l.area*18)}/mês</span></div><div class="row"><span>Parcela financiada (est.)</span><span>${brl(pmt(l.price*.7))}/mês</span></div><div class="row"><span>Renda na temporada (est.)</span><span>${brl((lDia(l)*365*.48*.8-l.area*18*12)/12)}/mês</span></div></div>
+ <div style="margin-top:16px"><div class="row"><span>Preço por m²</span><span>${brl(l.price/l.area)}</span></div><div class="row"><span>Condomínio${l.cond?'':' (est.)'}</span><span>${brl(l.cond||l.area*18)}/mês</span></div><div class="row"><span>Parcela financiada (est.)</span><span>${brl(pmt(l.price*.7))}/mês</span></div><div class="row"><span>Renda na temporada (est.)</span><span>${brl((lDia(l)*365*.48*.8-l.area*18*12)/12)}/mês</span></div></div>
  <p class="small" style="margin-top:10px">Financiamento com 30% de entrada, 30 anos e 11,5% ao ano. Temporada com 48% de ocupação. Valores de exemplo.</p>
  <div class="acts"><button class="solidbtn" data-lead>Agendar visita</button><button class="pill" data-lead>Falar no WhatsApp</button><button class="pill" id="lsim">Simular temporada e valorização</button></div><p class="small" id="lmsg2" style="margin-top:10px"></p></aside></div>`;
  $('lst').hidden=false;document.body.style.overflow='hidden';$('lst').scrollTop=0;renderMedia();$('lback').focus();
 }
 function renderMedia(){
  const l=curL,m=$('media'),t=lType(l);document.querySelectorAll('.mtabs [data-m]').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mtab));
- if(mtab==='fotos'){const sl=[svgVista(l.seed,'manha'),svgRoom(l.seed,false),svgRoom(l.seed+1,true),svgFachada(l.seed),planSVG(t)];
-  m.innerHTML=`<div class="gal" id="gal">${sl.map((s,i)=>`<div class="${i===4?'pl':''}">${s}</div>`).join('')}</div><button class="gnav l" data-g="-1" aria-label="Anterior">‹</button><button class="gnav r" data-g="1" aria-label="Próxima">›</button><span class="gcount" id="gc">1 / 5 · imagens ilustrativas</span>`;
-  const g=$('gal');g.addEventListener('scroll',()=>{$('gc').textContent=`${Math.round(g.scrollLeft/g.clientWidth)+1} / 5 · imagens ilustrativas`},{passive:true});return}
+ if(mtab==='fotos'){const N=l.ims.length+1,sl=l.ims.map((s,i)=>`<div><img src="${U(s)}" alt="${l.title}, foto ${i+1}" ${i?'loading="lazy"':''}></div>`).join('')+`<div class="pl">${planSVG(t)}</div>`;
+  m.innerHTML=`<div class="gal" id="gal">${sl}</div><button class="gnav l" data-g="-1" aria-label="Anterior">‹</button><button class="gnav r" data-g="1" aria-label="Próxima">›</button><span class="gcount" id="gc">1 / ${N} · foto Imobille</span>`;
+  const g=$('gal');g.addEventListener('scroll',()=>{const k=Math.round(g.scrollLeft/g.clientWidth)+1;$('gc').textContent=`${k} / ${N} · ${k===N?'planta ilustrativa':'foto Imobille'}`},{passive:true});return}
  if(mtab==='planta'){m.innerHTML=`<div class="mview">${planSVG(t).replace('<svg ','<svg style="inset:5%;width:90%;height:90%" ')}</div>`;return}
  if(mtab==='vista'){const u={f:Math.max(1,l.floor),face:l.vm?'Mar':'Lateral',dev:{seed:l.seed,floors:l.floor+12}};m.innerHTML=`<div class="mview"><svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">${vistaSVG(u,'tarde').replace(/(id="|url\(#)(sk|se|wn)/g,'$1l$2')}</svg><div class="txt"><span class="cap">Vista simulada</span><p style="margin:6px 0 0">Do ${Math.max(1,l.floor)}º andar, ${l.vm?'voltado para o mar':'com vista lateral'}. Na versão final, foto ou vídeo de drone nesta altura.</p></div></div>`;return}
- if(mtab==='mapa'){m.innerHTML=`<div class="mview">${mapSVG(l)}<div class="txt tp"><span class="cap">${l.bairro} · ${CITY[l.city]}</span><p style="margin:6px 0 12px">${fmtDist(l)}. Localização aproximada.</p><button class="pill" id="l3d">Ver na maquete 3D</button></div></div>`;return}
+ if(mtab==='mapa'){m.innerHTML=`<div class="mview">${mapSVG(l)}<div class="txt tp"><span class="cap">${l.bairro} · ${CITY[l.city]}</span><p style="margin:6px 0 12px">${fmtDist(l)}. Localização aproximada.</p><button class="pill" id="l3d">Ver lançamentos nesta cidade</button></div></div>`;return}
  if(mtab==='rua'){m.innerHTML=`<div class="mview">${svgFachada(l.seed+3)}<div class="txt"><span class="cap">Rua</span><p style="margin:6px 0 0">Imagem ilustrativa. Na versão final, esta aba abre o Street View do endereço.</p></div></div>`;return}
  if(mtab==='bairro'){const[,txt]=BZ[l.city+'|'+l.bairro];m.innerHTML=`<div class="mview">${svgVista(l.seed+5,'tarde')}<div class="txt"><span class="cap">Bairro · ${l.bairro}</span><h3 style="margin-top:8px">${l.bairro}</h3><p style="margin:8px 0 0">${txt}</p></div></div>`}
 }
@@ -863,7 +836,7 @@ $('lst').addEventListener('click',e=>{
  if(e.target.closest('#lshare')){const url=location.href.split('#')[0]+'#imovel-'+curL.code.toLowerCase();const done=()=>{$('lshare').textContent='Link copiado'};try{navigator.clipboard.writeText(url).then(done,()=>{$('lmsg2').textContent='Copie o link: '+url})}catch(err){$('lmsg2').textContent='Copie o link: '+url}return}
  if(e.target.closest('#lsim')){loadSimO({price:curL.price,city:curL.city,dia:lDia(curL),area:curL.area,yrs:curL.yrs,del:curL.del,label:`${curL.title} (${curL.code}): ${curL.type}, ${curL.area} m², ${fmtDist(curL)}.`});closeL('simular');return}
  if(e.target.closest('#lshow')){const d=curL.dev;closeL('empreendimento');openDev(d);return}
- if(e.target.closest('#l3d')){const[bz]=BZ[curL.city+'|'+curL.bairro];closeL('mapa');cur=null;drawSel();paint();markCur();fly([cx(bz)+60,38,bz+30],[cx(bz)-12,4,bz],1.8);return}
+ if(e.target.closest('#l3d')){const c=curL.city;closeL('mapa');setCity(c);return}
 });
 function closeL(to='imoveis'){$('lst').hidden=true;document.body.style.overflow='';curL=null;if(location.hash.startsWith('#imovel-'))history.replaceState(null,'','#'+to);const el=$(to);if(el)el.scrollIntoView({behavior:'auto'})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lst').hidden)closeL()});
@@ -872,12 +845,28 @@ addEventListener('hashchange',route);
 renderGrid();
 
 
+/* ---------- destaque com fotos ---------- */
+const HERO=['IM72652','IM49121','IM58455','IM04723','IM08123'].map(c=>LS.find(l=>l.code===c)).filter(Boolean);
+let hi=-1,ht=null;
+$('slides').innerHTML=HERO.map((l,i)=>`<div><img src="${U(l.ims[0])}" alt="${l.title}" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('');
+function showH(i){
+ hi=i;[...$('slides').children].forEach((s,k)=>s.classList.toggle('on',k===i));const l=HERO[i];
+ $('hcap').innerHTML=`<span class="cap">${l.bairro} · ${CITY[l.city]}</span><a href="#imovel-${l.code.toLowerCase()}"><strong>${l.title}</strong><em>${l.type} · ${l.area} m² · ${mi(l.price)} · Ver imóvel →</em></a><div class="hbars">${HERO.map((_,k)=>`<button data-h="${k}" class="${k<i?'done':''}" aria-label="Destaque ${k+1}"><i></i></button>`).join('')}</div>`;
+ const b=$('hcap').querySelector(`[data-h="${i}"]`);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('on')));
+}
+const startH=()=>{clearInterval(ht);if(!RM)ht=setInterval(()=>showH((hi+1)%HERO.length),6000)};
+$('hcap').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){showH(+b.dataset.h);startH()}});
+showH(0);startH();
+$('hcity').innerHTML=[['itj','Itajaí'],['bc','Balneário Camboriú'],['itp','Itapema']].map(([c,n])=>`<button type="button" data-hc="${c}">${n}</button>`).join('');
+$('hcity').addEventListener('click',e=>{const b=e.target.closest('[data-hc]');if(!b)return;Object.assign(F,{city:b.dataset.hc,type:'all',phase:'all',sui:0,price:'all',code:'',minA:0,maxP:0});F.chips.clear();syncUI();renderGrid();$('imoveis').scrollIntoView()});
+$('hsearch').addEventListener('submit',e=>{e.preventDefault();$('sq').value=$('hq').value;$('smart').requestSubmit();$('imoveis').scrollIntoView()});
+drawMap();applyF();
+
 /* início */
-if(innerWidth<600){VIEWS.all=[[250,170,90],[-30,-40,10]];C.position.set(...VIEWS.all[0]);ctl.target.set(...VIEWS.all[1])}
 applyF();drawSel();openDev(DEVS[0]);
 cmp=[DEVS[0].all.find(u=>u.st==='d'&&u.face==='Mar'&&u.t==='B'),DEVS[4].all.find(u=>u.st==='d'&&u.face==='Mar'&&u.t==='A')].filter(Boolean);renderCmp();pickU(selU);
 loadSim(selU);
-size();requestAnimationFrame(loop);
+requestAnimationFrame(loop);
 route();
 }
 </script>
