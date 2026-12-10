@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Clínica Santé</title>
+<meta name="claude:search" content="Protótipo clicável de um CRM guiado por IA para uma clínica de estética e emagrecimento. Tem painel de indicadores, caixa de conversas no estilo WhatsApp com sugestões da IA para aprovar, funil em colunas, agenda de avaliações, base de contatos importada e uma biblioteca de produtos, processos, objeções e regras que a IA lê. Parece um software de atendimento e vendas pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shipped product, calm, clinical and elegant
+   IDEA the clinic's own front-desk software: inbox, board, agenda, library
+   PICTURE the working app itself, opening mid-day with live conversations and AI suggestions to approve
+   COLOUR white ground, deep wine sidebar, rose for human actions, teal for everything the AI proposes
+   TYPE Plus Jakarta Sans, weights for hierarchy
+   LAYOUT sidebar + top bar + view; on phones the sidebar becomes a bottom tab bar and columns stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#151114);--panel:light-dark(#faf6f7,#1e181c);--ink:light-dark(#24171d,#f4ecef);--mute:light-dark(#76646c,#a9989f);--line:light-dark(#eee3e7,#33282e);--side:light-dark(#3b1629,#0e0a0c);--rose:light-dark(#c8416a,#f07a9c);--rose2:light-dark(#fbe7ee,#3a1f2a);--ai:light-dark(#11707f,#5cc6d4);--ai2:light-dark(#e3f4f6,#15343a);--ok:light-dark(#23865a,#5fd19a);--warn:light-dark(#b86e0c,#f0b05a);--bad:light-dark(#c23a32,#f07a70);--wa:light-dark(#e4f6dc,#1d3a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600}
+button:hover{border-color:var(--mute)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.pri{background:var(--rose);border-color:var(--rose);color:#fff}
+.aib{background:var(--ai);border-color:var(--ai);color:light-dark(#fff,#0d2226)}
+.ghost{background:none;border-color:transparent;color:var(--mute)}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#f6e9ef;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;padding:0 10px 18px}
+.logo small{display:block;font-weight:500;font-size:13px;opacity:.65;letter-spacing:0}
+.side a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:600;opacity:.78;min-height:44px}
+.side a:hover{opacity:1;background:#ffffff14}
+.side a.on{opacity:1;background:#ffffff22}
+.cnt{background:var(--rose);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px;font-weight:700}
+.cnt.t{background:#5cc6d4;color:#0d2226}
+.side .foot{margin-top:auto;font-size:13px;opacity:.6;padding:0 10px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px max(3vw,16px);border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.top p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.mode{display:flex;align-items:center;gap:10px;background:var(--ai2);color:var(--ai);border-radius:99px;padding:4px 4px 4px 14px;font-weight:600;font-size:14px}
+.mode button{min-height:34px;padding:4px 12px;border-radius:99px;background:var(--bg);border-color:transparent;color:var(--ink);font-size:13px}
+#view{padding:22px max(3vw,16px) 40px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.box h2{margin:0 0 12px;font-size:17px;letter-spacing:-.01em}
+.box h2 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:22px}
+.kpi{padding:14px 16px 16px 0}
+.kpi b{display:block;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi i{font-style:normal;font-size:13px;font-weight:600;margin-left:6px}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.fun{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar{height:26px;background:var(--rose2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose);border-radius:6px}
+.frow em{font-style:normal;text-align:right;font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ins{display:grid;gap:12px}
+.in{border-left:3px solid var(--ai);background:var(--ai2);border-radius:0 10px 10px 0;padding:12px 14px}
+.in p{margin:0 0 8px}
+.in .r{display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.tag.ai{background:var(--ai2);color:var(--ai);border-color:transparent}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+.chat{display:grid;grid-template-columns:270px minmax(0,1fr) 330px;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:620px}
+.list{border-right:1px solid var(--line);overflow-y:auto;max-height:680px;background:var(--panel)}
+.ci{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 14px;min-height:64px;font-weight:400}
+.ci.on{background:var(--bg);box-shadow:inset 3px 0 var(--rose)}
+.ci b{display:flex;justify-content:space-between;gap:6px;font-size:14.5px}
+.ci b span{font-weight:500;color:var(--mute);font-size:12px}
+.ci p{margin:2px 0 6px;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ai);display:inline-block;margin-right:4px}
+.thread{display:flex;flex-direction:column;max-height:680px}
+.th{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.th b{font-size:16px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}
+.m{max-width:78%;padding:8px 12px;border-radius:12px;font-size:14px;background:var(--bg);border:1px solid var(--line);align-self:flex-start}
+.m.o{align-self:flex-end;background:var(--wa);border-color:transparent}
+.m small{display:block;text-align:right;color:var(--mute);font-size:11.5px;margin-top:2px}
+.m .who{font-weight:700;font-size:12px;color:var(--ai)}
+.ev{align-self:center;font-size:12.5px;color:var(--ai);background:var(--ai2);border-radius:99px;padding:4px 12px;text-align:center}
+.comp{border-top:1px solid var(--line);padding:12px;display:grid;gap:8px}
+.sr{background:var(--ai2);border-radius:10px;padding:10px 12px;font-size:14px;display:grid;gap:8px}
+.sr b{color:var(--ai);font-size:12.5px}
+.cr{display:flex;gap:8px}
+.cr input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bg)}
+.card{padding:16px;overflow-y:auto;max-height:680px;border-left:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.card h3{margin:0;font-size:18px;letter-spacing:-.01em}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;font-weight:600}
+select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);font-size:14px;min-height:36px;max-width:100%}
+.sug{border:1px solid var(--ai);border-radius:12px;padding:14px;display:grid;gap:10px;background:var(--ai2)}
+.sug h4{margin:0;color:var(--ai);font-size:14px}
+.sug p{margin:0;font-size:14px}
+.sug table{font-size:13.5px}
+.sug td{padding:6px 4px;border-color:color-mix(in srgb,var(--ai) 20%,transparent)}
+.sug td s{color:var(--mute)}
+.sug td input{width:100%;border:1px solid var(--ai);border-radius:6px;padding:4px 6px;font-size:16px;background:var(--bg)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{flex:1;min-height:44px}
+.done{color:var(--ok);font-weight:600;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border-radius:99px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px}
+.col{background:var(--panel);border-radius:12px;padding:10px;display:grid;gap:8px;align-content:start;min-height:300px}
+.col h3{margin:2px 4px 4px;font-size:13.5px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--mute);font-weight:500}
+.kc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px;font-size:13.5px}
+.kc b{font-size:14.5px}
+.kc .r{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kc button{min-height:32px;padding:2px 10px;font-size:12.5px}
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.day.on{border-color:var(--rose);background:var(--rose2)}
+.day b{display:block;font-size:22px}
+.day span{font-size:12.5px;color:var(--mute)}
+.slot{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.slot>b{font-size:20px;letter-spacing:-.02em}
+.slot .free{color:var(--mute)}
+.slot .st{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lib{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px}
+.cats{display:grid;gap:4px;align-content:start}
+.cats button{text-align:left;display:flex;justify-content:space-between;border-color:transparent;background:none}
+.cats button.on{background:var(--rose2);color:var(--rose)}
+.lead{background:var(--ai2);color:var(--ai);border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:16px}
+.items{display:grid;gap:12px}
+.it{border:1px solid var(--line);border-radius:12px;padding:16px}
+.it header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.it h3{margin:0;font-size:16px}
+.it .pr{font-weight:700;color:var(--rose);white-space:nowrap}
+.it .tx{margin:8px 0;white-space:pre-line}
+.it .tx[contenteditable=true]{outline:2px solid var(--rose);border-radius:6px;padding:6px}
+.it footer{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.it footer button{min-height:34px;padding:4px 12px;font-size:13px}
+.ob{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:12px;align-items:center}
+.ob .bar{height:10px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rules ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.ab div{border-radius:10px;padding:10px 12px;background:var(--panel);font-size:14px}
+.ab div.win{background:var(--ai2);outline:1.5px solid var(--ai)}
+.ab b{display:block;font-size:20px}
+.cls{display:grid;gap:8px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+#toast.sh{opacity:1;transform:translateX(-50%)}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px}
+@media (max-width:1180px){.chat{grid-template-columns:240px minmax(0,1fr)}.card{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);max-height:none}}
+@media (max-width:980px){.g2,.lib{grid-template-columns:minmax(0,1fr)}.cats{grid-auto-flow:column;overflow-x:auto}.cats button{white-space:nowrap;gap:8px}.rules{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;overflow-x:auto;padding:6px;z-index:5;gap:2px}.logo,.side .foot{display:none}.side a{flex:none;font-size:13px;padding:8px 10px;gap:6px}main{padding-bottom:70px}.chat{grid-template-columns:minmax(0,1fr)}.list{max-height:260px;border-right:0;border-bottom:1px solid var(--line)}.thread{max-height:none}.msgs{max-height:420px}.week{grid-template-columns:repeat(3,minmax(0,1fr))}.ab{grid-template-columns:minmax(0,1fr)}.slot{grid-template-columns:4em minmax(0,1fr)}.slot .st{grid-column:2;justify-content:flex-start}.frow{grid-template-columns:7.5em minmax(0,1fr) 4em}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" aria-label="Menu">
+<div class="logo">Santé CRM<small>Clínica Santé · Porto Alegre</small></div>
+<nav id="nav" style="display:contents"></nav>
+<div class="foot">Protótipo · dados de exemplo</div>
+</aside>
+<main>
+<header class="top">
+<div><h1 id="ttl">Painel</h1><p id="sub"></p></div>
+<div class="mode" id="mode"></div>
+</header>
+<section id="view"></section>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+n.toLocaleString('pt-BR');
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const E=['Novo','Em atendimento','Qualificado','Avaliação agendada','Sinal pago','Compareceu','Proposta','Fechou'];
+const F={emag:'Emagrecimento',facial:'Estética facial',corp:'Estética corporal'};
+const S={cur:1,fun:'emag',bcat:'produtos',mode:'copiloto',edit:null,editLib:null};
+
+const leads=[
+{id:1,n:'Carla Mendes',tel:'+55 51 9••••-4410',f:'emag',e:'Em atendimento',int:'Emagrecimento',o:'Meta Ads · Emagrecimento',v:3200,t:'21:51',lgpd:'Sim, 09/12',
+ msgs:[['c','Oi! Vi o anúncio do protocolo de emagrecimento. Como funciona?','21:42'],['i','Oi, Carla! Aqui é da Clínica Santé. O Protocolo Regularine começa com uma avaliação de 50 minutos com a Dra. Malu, com exames laboratoriais e um plano só seu. Posso te mostrar os horários desta semana?','21:42'],['c','Pode sim. Mas quanto custa?','21:45'],['i','O valor depende do plano que a Dra. Malu monta na avaliação: os protocolos ficam entre R$ 1.850 e R$ 8.500. Para agendar há um sinal de R$ 40, que volta para você se não fechar, ou é abatido do tratamento. Sexta às 10h ou às 14h?','21:46'],['c','Sexta 10h','21:51'],['x','IA reservou sexta 11/12, 10:00 no Google Agenda · aguardando o Pix do sinal']],
+ sug:{r:'Quer emagrecer com acompanhamento. Perguntou o preço e aceitou a faixa. Agendou sexta 10h, sinal ainda não pago.',c:[['Etapa','Em atendimento','Avaliação agendada'],['Interesse','Emagrecimento','Protocolo Regularine'],['Objeção','—','Preço'],['Próximo passo','—','Cobrar comprovante do Pix até 12h de amanhã']],e:'Avaliação agendada'}},
+{id:2,n:'Fernanda Lopes',tel:'+55 51 9••••-0872',f:'corp',e:'Novo',int:'—',o:'Meta Ads · Varizes',v:900,t:'09:12',lgpd:'Pendente',
+ msgs:[['c','Olá, tenho interesse na secagem de vasinhos. Vocês fazem nas pernas todas?','09:12']],
+ reply:'Oi, Fernanda! Que bom falar com você. A secagem de vasinhos é feita pelo Método PEIM, e a quantidade de sessões depende da área. Você já tratou os vasinhos antes ou seria a primeira vez?',
+ sug:{r:'Lead novo de varizes vindo do anúncio. Ainda não respondido: 1h20 de espera.',c:[['Etapa','Novo','Em atendimento'],['Interesse','—','Secagem de vasinhos (PEIM)']],e:'Em atendimento'}},
+{id:8,n:'Beatriz Ramos',tel:'+55 51 9••••-5519',f:'corp',e:'Avaliação agendada',int:'Secagem de vasinhos',o:'Meta Ads · Varizes',v:1200,t:'08:40',lgpd:'Sim, 05/12',
+ msgs:[['i','Bom dia, Beatriz! Sua avaliação é hoje às 13h. Para confirmar o horário, o sinal de R$ 40 pode ser pago na chave Pix que enviei ontem.','08:30'],['c','[imagem: comprovante Pix R$ 40,00]','08:40'],['x','IA leu o comprovante: R$ 40,00 · 10/12 08:39 · Pix para Clínica Santé']],
+ sug:{r:'Comprovante do sinal identificado e conferido com o valor e a data.',c:[['Etapa','Avaliação agendada','Sinal pago'],['Sinal','Pendente','Pago · R$ 40 · Pix']],e:'Sinal pago'}},
+{id:3,n:'Juliana Rocha',tel:'+55 51 9••••-3307',f:'facial',e:'Fechou',int:'Botox',o:'Indicação',v:1100,t:'Ontem',lgpd:'Sim, 12/08',
+ msgs:[['x','Botox aplicado em 12/08 · cadência de manutenção: lembrete aos 4 meses'],['i','Oi, Juliana! Já fazem quase 4 meses do seu botox com a Dra. Malu. É o momento ideal para a manutenção. Quer que eu veja um horário para você?','Ontem 10:00'],['c','Ai que bom que lembraram! Tem semana que vem de manhã?','Ontem 10:24']],
+ sug:{r:'Paciente respondeu ao lembrete de manutenção e quer horário de manhã na semana que vem.',c:[['Retorno','Lembrete enviado','Quer agendar'],['Preferência','—','Manhã, semana de 14/12']],e:null}},
+{id:4,n:'Patrícia Nunes',tel:'+55 51 9••••-9021',f:'emag',e:'Compareceu',int:'Protocolo Regularine',o:'Meta Ads · Emagrecimento',v:4800,t:'Ontem',lgpd:'Sim, 01/12',
+ msgs:[['a','Patrícia, foi ótimo te conhecer hoje! Segue o resumo do plano que a Dra. Malu montou. Qualquer dúvida estou aqui.','Ontem 16:10'],['c','Obrigada! Vou pensar e te falo','Ontem 18:32']],
+ sug:{r:'Fez a avaliação e recebeu a proposta (R$ 4.800). Respondeu "vou pensar".',c:[['Etapa','Compareceu','Proposta'],['Objeção','—','Vou pensar'],['Próximo passo','—','Follow-up em 2 dias com avaliação do Google']],e:'Proposta'}},
+{id:7,n:'Aline Costa',tel:'+55 51 9••••-1184',f:'facial',e:'Em atendimento',int:'Preenchimento labial',o:'Instagram Direct',v:990,t:'10:05',lgpd:'Pendente',
+ msgs:[['c','Oi! Quanto é o preenchimento labial?','09:58'],['a','Oi, Aline! O preenchimento labial é R$ 990, já com a avaliação da Dra. Malu.','10:01'],['c','E dói muito?','10:05']],
+ reply:'Entendo a preocupação! A Dra. Malu usa cuidados para deixar o procedimento o mais confortável possível, e isso é conversado com calma na avaliação. Quer que eu te mostre os horários livres?',
+ sug:{r:'Interessada em preenchimento labial, já sabe o preço. Objeção: medo de dor.',c:[['Objeção','—','Dói?'],['Etapa','Em atendimento','Qualificado']],e:'Qualificado'}},
+{id:5,n:'Renata Silva',tel:'+55 51 9••••-6620',f:'corp',e:'Sinal pago',int:'Secagem de vasinhos',o:'Meta Ads · Varizes',v:1500,t:'08:02',lgpd:'Sim, 03/12',
+ msgs:[['i','Oi, Renata! Lembrete: sua avaliação é hoje às 10h, na Av. Praia de Belas, Menino Deus. Até já!','08:00'],['c','Confirmado! Obrigada','08:02']]},
+{id:6,n:'Marcos Teixeira',tel:'+55 51 9••••-7745',f:'emag',e:'Qualificado',int:'Emagrecimento',o:'Instagram Direct',v:3000,t:'Ter',lgpd:'Sim, 08/12',
+ msgs:[['c','Vocês atendem homens também?','Ter 19:20'],['i','Atendemos sim, Marcos! O protocolo é individual para cada paciente. Quer conhecer os horários de avaliação?','Ter 19:20'],['c','Vou ver minha agenda e volto','Ter 19:31']]},
+{id:9,n:'Luciana Prado',tel:'+55 51 9••••-2203',f:'facial',e:'Proposta',int:'Bioestimulador',o:'Indicação',v:2400,t:'Seg',lgpd:'Sim, 02/12',msgs:[['a','Luciana, segue a proposta do bioestimulador em 3 sessões.','Seg 15:00']]},
+{id:10,n:'Sônia Martins',tel:'+55 51 9••••-8812',f:'emag',e:'Fechou',int:'Protocolo Regularine',o:'Meta Ads · Emagrecimento',v:6200,t:'Seg',lgpd:'Sim, 20/11',msgs:[['c','Até quinta na consulta semanal!','Seg 17:40']]},
+{id:11,n:'Tatiane Alves',tel:'+55 51 9••••-4471',f:'facial',e:'Avaliação agendada',int:'Botox',o:'Instagram orgânico',v:1200,t:'Qua',lgpd:'Sim, 09/12',msgs:[['i','Tatiane, sua avaliação está marcada para quinta às 16h.','Qua 11:00']]},
+{id:12,n:'Camila Duarte',tel:'+55 51 9••••-3390',f:'emag',e:'Avaliação agendada',int:'Emagrecimento',o:'Meta Ads · Emagrecimento',v:3000,t:'Qua',lgpd:'Sim, 09/12',msgs:[['i','Camila, reservei quinta às 14h. O sinal de R$ 40 pode ser pago nesta chave Pix.','Qua 20:15']]}
+];
+const camps=[
+{n:'Emagrecimento · Meta Ads',l:96,ag:18,si:12,co:9,fe:5,rec:21400},
+{n:'Varizes · Meta Ads',l:74,ag:14,si:10,co:8,fe:6,rec:5980},
+{n:'Instagram orgânico',l:22,ag:5,si:4,co:3,fe:2,rec:1780},
+{n:'Indicação',l:8,ag:4,si:4,co:4,fe:3,rec:3150}];
+let insights=[
+{t:'Agendamentos sem o sinal pago faltam 3 vezes mais. Sugestão: o horário só fica garantido depois do Pix de R$ 40, e a IA libera a vaga se não houver pagamento em 24 h.',cat:'processos'},
+{t:'Leads de varizes que chegam depois das 18h esperavam em média 13 h pela primeira resposta. Com o modo automático ligado à noite, essa espera cai para menos de 1 minuto.',cat:'processos'},
+{t:'Nas conversas de emagrecimento, "está caro" aparece em 1 a cada 3. Quando a resposta explica o que está incluso (exames e laudo por órgão), mais leads aceitam agendar.',cat:'objecoes'}];
+const lib={
+produtos:[
+{t:'Protocolo Regularine · Emagrecimento metabólico',p:'R$ 1.850 a R$ 8.500',b:'Método exclusivo da Dra. Malu. Inclui avaliação, exames laboratoriais com laudo por órgão, dieta e suplementação individualizadas.\nAcompanhamento presencial 1x por semana durante todo o tratamento.\nPreço: apresentar a avaliação primeiro; se o cliente pedir de novo, informar a faixa.',s:'Malu'},
+{t:'Secagem de vasinhos · Método PEIM',p:'R$ 240 a R$ 2.200',b:'Valor aproximado, depende da quantidade de vasinhos e de sessões. Campanha ativa no Meta Ads.',s:'Malu'},
+{t:'Toxina botulínica (botox)',p:'R$ 790 a R$ 1.700',b:'Varia conforme as áreas tratadas. Retorno de manutenção a cada 4 meses.',s:'Malu'},
+{t:'Preenchimento labial',p:'R$ 990',b:'Valor fechado.',s:'Malu'},
+{t:'Microagulhamento',p:'a partir de R$ 590',b:'Varia com o número de sessões.',s:'Malu'},
+{t:'Outros procedimentos',p:'a cadastrar',b:'Bioestimulador de colágeno, Ultraformer III, laser CO₂, limpeza de pele com ozônio, rejuvenescimento das mãos, drenagem para lipedema, harmonização facial.\nPreços e pacotes: a cadastrar.',s:'Site'}],
+processos:[
+{t:'Avaliação e sinal de R$ 40',b:'A avaliação é sem investimento, porém, para o seu agendamento você pagará um valor simbólico de R$ 40,00.\nEste valor será devolvido, caso você não feche orçamento, no final da sua consulta, ou abatido do seu protocolo.\nDuração média: 50 min.',s:'Malu'},
+{t:'Horários de avaliação',b:'Segunda a sexta, das 10h às 12h e das 13h às 17h30.\nA IA marca direto no Google Agenda e a recepção confirma.',s:'Malu'},
+{t:'Formas de pagamento',b:'À vista em dinheiro ou Pix, débito, ou crédito parcelado em até 12x com juros.',s:'Malu'},
+{t:'Endereço',b:'Av. Praia de Belas, bairro Menino Deus, Porto Alegre, em frente ao Guaíba.\nEnviar o endereço completo só depois do agendamento.',s:'Site'},
+{t:'Orientações pós-procedimento',b:'Entregues em papel, em duas vias: uma fica com o cliente, a outra ele assina como recebida.\nA recepção fotografa a via assinada e anexa ao cadastro.',s:'Malu'},
+{t:'Pacotes e Clube VIP Santé',b:'A cadastrar: pacotes de cada procedimento, regras de pontos e benefícios do Clube VIP.',s:'Pendente'}],
+objecoes:[
+{t:'"Está caro"',f:34,b:'Mostrar o que está incluso (avaliação de 50 min, exames, plano individual). Lembrar que o sinal é devolvido ou abatido. Oferecer parcelamento em até 12x.'},
+{t:'"Vou pensar"',f:22,b:'Perguntar o que ficou em dúvida. Follow-up em 2 dias com as avaliações do Google (nota 5,0).'},
+{t:'"Por que pagar R$ 40 para agendar?"',f:15,b:'O sinal garante o horário e é devolvido no fim da consulta se não fechar, ou abatido do protocolo.'},
+{t:'"Dói?"',f:11,b:'Explicar de forma geral que a Dra. Malu cuida do conforto e que isso é conversado na avaliação. Dúvidas sobre anestesia ou medicação vão para a Dra. Malu.'},
+{t:'"Funciona mesmo?"',f:10,b:'Explicar o método e mostrar as avaliações do Google. Nunca prometer resultado ou quantidade de quilos.'},
+{t:'"Onde fica?"',f:8,b:'Menino Deus, em frente ao Guaíba. Endereço completo após o agendamento.'}],
+scripts:[
+{t:'Boas-vindas a lead de anúncio',a:['"Olá! Como posso ajudar?"',38],b:['"Oi, {nome}! Vi que você se interessou por {serviço}. Posso te fazer 2 perguntas rápidas para indicar o melhor caminho?"',61],m:'responderam'},
+{t:'Lembrete do dia da avaliação',a:['Só data e horário',52],b:['Data, horário, endereço e foto da fachada',71],m:'compareceram'},
+{t:'Follow-up de "vou pensar"',a:['"Conseguiu pensar?"',9],b:['Pergunta sobre a dúvida + avaliação real do Google',24],m:'fecharam'}]};
+let libSug=[
+{cat:'objecoes',t:'Nova objeção: "Preciso falar com meu marido"',b:'Apareceu em 9 conversas nos últimos 30 dias. Resposta sugerida: oferecer que a pessoa venha junto na avaliação, sem custo a mais.'},
+{cat:'scripts',t:'Novo teste: confirmação com áudio curto da Dra. Malu',b:'Hipótese: um áudio de 15 segundos aumenta a confiança antes da primeira consulta. Rodar com 50% dos agendamentos por 3 semanas.'}];
+const cad=[['Botox','única','4 meses'],['Preenchimento labial','única','8 a 9 meses'],['Bioestimulador','2 a 3, a cada 30–45 dias','12 meses'],['Microagulhamento','a cada ~30 dias','6 meses'],['Secagem de vasinhos (PEIM)','a cada 15–30 dias','revisão em 6 meses'],['Ultraformer III','única','12 meses'],['Limpeza de pele','—','45 dias'],['Emagrecimento','1x por semana, presencial','check-in mensal após a alta']];
+const rules={pode:['Responder só com o que está na biblioteca','Mostrar horários e agendar a avaliação','Enviar a chave Pix do sinal e ler o comprovante','Informar a faixa de preço se o cliente pedir duas vezes','Enviar lembretes e cadências aprovadas'],nunca:['Dar orientação clínica, diagnóstico ou falar de medicação','Prometer resultado ou quantidade de quilos','Dar desconto ou mudar condição de pagamento','Inventar o que não está na biblioteca','Escrever para quem pediu para sair'],humano:['Reclamação ou insatisfação','Dúvida clínica, alergia, gestação, doença','Cliente pede para falar com alguém','Negociação de preço ou pacote','A IA não tem certeza da resposta']};
+const base={tot:5214,cl:[['Pacientes',612,'ok'],['Avaliou e não fechou',438,'warn'],['Só pediu informação',2904,''],['Não é lead (família, fornecedor)',803,''],['A revisar',457,'bad']],
+rows:[['Daniela F.','Avaliou e não fechou','Emagrecimento','mar/2026',92],['Rosana M.','Paciente','Botox','ago/2025',97],['Contato sem nome','Só pediu informação','Varizes','jan/2026',81],['Gisele P.','A revisar','—','out/2025',48],['Paulo R.','Não é lead','Fornecedor','nov/2026',95]]};
+
+const pend=()=>leads.filter(l=>l.sug).length;
+const views={painel:['Painel','Últimos 30 dias · todas as campanhas'],conversas:['Conversas','WhatsApp (51) 99169-1817 e Instagram Direct'],aprovacoes:['Aprovações da IA','O que a IA leu nas conversas e quer salvar no CRM'],funil:['Funil','Arraste a etapa com o botão → ou deixe a IA sugerir'],agenda:['Agenda','Google Agenda · avaliações de 50 min'],base:['Base de contatos','Importação das conversas do WhatsApp'],biblioteca:['Biblioteca','Tudo o que a IA lê antes de responder']};
+
+function nav(){const v=cv();$('#nav').innerHTML=Object.keys(views).map(k=>`<a href="#${k}" class="${k===v?'on':''}">${views[k][0]}${k==='aprovacoes'&&pend()?`<span class="cnt t">${pend()}</span>`:''}${k==='biblioteca'&&libSug.length?`<span class="cnt">${libSug.length}</span>`:''}</a>`).join('')}
+function mode(){$('#mode').innerHTML=S.mode==='copiloto'?`<span>IA em copiloto · 9h–18h, a equipe envia</span><button data-a="mode">Ver modo automático</button>`:`<span>IA no automático · fora do horário</span><button data-a="mode">Voltar ao copiloto</button>`}
+const cv=()=>{const h=location.hash.slice(1);return views[h]?h:'painel'};
+
+function sugBox(l){
+ if(!l.sug)return `<p class="done">Tudo validado nesta conversa.</p>`;
+ const ed=S.edit===l.id;
+ return `<div class="sug"><h4>A IA leu a conversa e sugere</h4><p>${esc(l.sug.r)}</p>
+ <div class="scroll"><table><tbody>${l.sug.c.map((c,i)=>`<tr><td>${esc(c[0])}</td><td><s>${esc(c[1])}</s></td><td><b>${ed?`<input id="f${l.id}_${i}" value="${esc(c[2])}">`:esc(c[2])}</b></td></tr>`).join('')}</tbody></table></div>
+ <div class="acts">${ed?`<button class="aib" data-a="save" data-id="${l.id}">Salvar e aprovar</button>`:`<button class="aib" data-a="ap" data-id="${l.id}">Aprovar</button><button data-a="ed" data-id="${l.id}">Editar</button>`}<button class="ghost" data-a="dc" data-id="${l.id}">Descartar</button></div></div>`}
+
+const R={
+painel(){
+ const T=camps.reduce((a,c)=>{for(const k in c)if(k!=='n')a[k]=(a[k]||0)+c[k];return a},{});
+ const st=[['Leads',T.l],['Agendaram',T.ag],['Pagaram o sinal',T.si],['Compareceram',T.co],['Fecharam',T.fe]];
+ return `<div class="kpis">
+ <div class="kpi"><b>${T.l}</b><span>leads</span><i class="up">+18%</i></div>
+ <div class="kpi"><b>${T.ag}</b><span>agendamentos</span><i class="up">+6%</i></div>
+ <div class="kpi"><b>${pct(T.co,T.ag)}%</b><span>comparecimento</span><i class="dn">−4 p.p.</i></div>
+ <div class="kpi"><b>${brl(T.rec)}</b><span>receita gerada</span><i class="up">+11%</i></div>
+ <div class="kpi"><b>${pend()}</b><span>sugestões para aprovar</span></div></div>
+ <div class="grid g2"><div class="grid">
+ <div class="box"><h2>Do lead ao fechamento<small>todas as campanhas</small></h2><div class="fun">${st.map(s=>`<div class="frow"><span>${s[0]}</span><div class="bar"><i style="width:${Math.max(pct(s[1],T.l),2)}%"></i></div><em>${s[1]} · ${pct(s[1],T.l)}%</em></div>`).join('')}</div>
+ <p class="note">A maior perda está entre agendar e comparecer: ${T.ag-T.co} de ${T.ag} agendados não vieram.</p></div>
+ <div class="box"><h2>Por campanha</h2><div class="scroll"><table><thead><tr><th>Campanha</th><th class="n">Leads</th><th class="n">Agend.</th><th class="n">Compar.</th><th class="n">Fech.</th><th class="n">Receita</th><th class="n">Lead→venda</th></tr></thead><tbody>${camps.map(c=>`<tr><td>${esc(c.n)}</td><td class="n">${c.l}</td><td class="n">${c.ag}</td><td class="n">${pct(c.co,c.ag)}%</td><td class="n">${c.fe}</td><td class="n">${brl(c.rec)}</td><td class="n">${pct(c.fe,c.l)}%</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">Quando o gasto do Meta Ads for conectado, entram custo por lead e custo por avaliação.</p></div></div>
+ <div class="box"><h2>A IA sugere<small>baseado nas conversas</small></h2><div class="ins">${insights.length?insights.map((x,i)=>`<div class="in"><p>${esc(x.t)}</p><div class="r"><button class="aib" data-a="iok" data-i="${i}">Levar para a biblioteca</button><button class="ghost" data-a="ino" data-i="${i}">Ignorar</button></div></div>`).join(''):'<p class="done">Nenhuma sugestão pendente.</p>'}</div></div></div>
+ <p class="note">Todos os números e nomes desta tela são exemplos para o protótipo.</p>`},
+conversas(){
+ const l=leads.find(x=>x.id===S.cur)||leads[0];
+ const ms=l.msgs.map(m=>m[0]==='x'?`<div class="ev">${esc(m[1])}</div>`:`<div class="m ${m[0]==='c'?'':'o'}">${m[0]==='i'?'<div class="who">IA</div>':m[0]==='a'?'<div class="who" style="color:var(--rose)">Jane</div>':''}${esc(m[1])}<small>${esc(m[2])}</small></div>`).join('');
+ return `<div class="chat"><div class="list">${leads.map(x=>`<button class="ci ${x.id===l.id?'on':''}" data-a="open" data-id="${x.id}"><b>${esc(x.n)}<span>${esc(x.t)}</span></b><p>${esc((x.msgs.filter(m=>m[0]!=='x').slice(-1)[0]||['',''])[1])}</p>${x.sug?'<span class="dot"></span>':''}<span class="tag">${esc(F[x.f])}</span> <span class="tag">${esc(x.e)}</span></button>`).join('')}</div>
+ <div class="thread"><div class="th"><div><b>${esc(l.n)}</b><br><span style="color:var(--mute);font-size:13px">${esc(l.tel)} · ${esc(l.o)}</span></div><button class="ghost" data-a="pause">Pausar IA nesta conversa</button></div>
+ <div class="msgs" id="msgs">${ms}</div>
+ <div class="comp">${l.reply?`<div class="sr"><b>Resposta sugerida pela IA</b><span>${esc(l.reply)}</span><div class="acts"><button class="aib" data-a="use" data-id="${l.id}">Usar esta resposta</button></div></div>`:''}
+ <form class="cr" id="cf"><input id="ti" placeholder="Escreva uma mensagem" aria-label="Mensagem"><button class="pri">Enviar</button></form></div></div>
+ <div class="card"><h3>${esc(l.n)}</h3><dl><dt>Funil</dt><dd>${esc(F[l.f])}</dd><dt>Etapa</dt><dd><select id="se" data-id="${l.id}">${E.map(e=>`<option${e===l.e?' selected':''}>${e}</option>`).join('')}</select></dd><dt>Interesse</dt><dd>${esc(l.int)}</dd><dt>Origem</dt><dd>${esc(l.o)}</dd><dt>Valor estimado</dt><dd>${brl(l.v)}</dd><dt>Consentimento</dt><dd>${esc(l.lgpd)}</dd></dl>${sugBox(l)}</div></div>`},
+aprovacoes(){
+ const p=leads.filter(l=>l.sug);
+ return `<div class="lead">A IA não grava nada sozinha. Cada sugestão espera um toque em Aprovar, Editar ou Descartar.</div>
+ ${p.length?`<div class="acts" style="margin-bottom:14px;max-width:340px"><button class="aib" data-a="apall">Aprovar todas (${p.length})</button></div>`:''}
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">${p.map(l=>`<div class="box"><h2>${esc(l.n)}<small>${esc(F[l.f])} · ${esc(l.t)}</small></h2>${sugBox(l)}<p class="note"><a href="#conversas" data-a="open" data-id="${l.id}" style="color:var(--rose)">Abrir conversa</a></p></div>`).join('')||'<p class="done">Fila vazia. Tudo validado.</p>'}</div>`},
+funil(){
+ const ls=leads.filter(l=>l.f===S.fun);
+ return `<div class="tabs">${Object.keys(F).map(k=>`<button class="${k===S.fun?'on':''}" data-a="fun" data-k="${k}">${F[k]} · ${leads.filter(l=>l.f===k).length}</button>`).join('')}</div>
+ <div class="kan">${E.map(e=>{const c=ls.filter(l=>l.e===e);return `<div class="col"><h3>${e}<span>${c.length}</span></h3>${c.map(l=>`<div class="kc"><b>${esc(l.n)}</b><span style="color:var(--mute)">${esc(l.int)} · ${esc(l.o)}</span><div class="r"><b style="font-size:13.5px">${brl(l.v)}</b>${l.sug?'<span class="tag ai">IA sugere</span>':''}${e!=='Fechou'?`<button data-a="adv" data-id="${l.id}" aria-label="Avançar etapa">→</button>`:''}</div></div>`).join('')}</div>`}).join('')}</div>
+ <p class="note">Depois da venda, o cliente segue no funil de relacionamento: em tratamento, pós-procedimento, manutenção e Clube VIP.</p>`},
+agenda(){
+ const days=[['Seg','7',3],['Ter','8',4],['Qua','9',2],['Qui','10',4],['Sex','11',3],['Sáb','12',0]];
+ const sl=[['10:00','Renata Silva','Varizes · Meta Ads',[['Sinal pago','ok'],['Confirmou','ok']]],['11:00'],['13:00','Beatriz Ramos','Varizes · Meta Ads',[['Comprovante lido pela IA','warn'],['Lembrete 2h enviado','']]],['14:00','Camila Duarte','Emagrecimento · Meta Ads',[['Sinal pendente','bad'],['IA libera a vaga às 14h de hoje se não pagar','']]],['15:00'],['16:00','Tatiane Alves','Botox · Instagram',[['Sinal pago','ok'],['Sem resposta ao lembrete','warn']]]];
+ return `<div class="week">${days.map(d=>`<div class="day ${d[1]==='10'?'on':''}"><span>${d[0]} ${d[1]}/12</span><b>${d[2]}</b><span>${d[2]===1?'avaliação':'avaliações'}</span></div>`).join('')}</div>
+ <div class="grid g2"><div class="box"><h2>Quinta, 10 de dezembro</h2>${sl.map(s=>`<div class="slot"><b>${s[0]}</b>${s[1]?`<div><b>${esc(s[1])}</b><br><span style="color:var(--mute);font-size:13.5px">${esc(s[2])}</span></div><div class="st">${s[3].map(t=>`<span class="tag ${t[1]}">${esc(t[0])}</span>`).join('')}</div>`:`<div class="free">Livre · a IA oferece este horário</div><div></div>`}</div>`).join('')}</div>
+ <div class="box"><h2>Regras de agendamento</h2><ul style="margin:0;padding-left:18px;display:grid;gap:8px"><li>Seg a sex, 10h–12h e 13h–17h30, blocos de 1h.</li><li>A IA reserva no Google Agenda e envia a chave Pix do sinal.</li><li>Sem Pix em 24 h, a vaga volta a ficar livre.</li><li>Lembretes 24 h e 2 h antes, com endereço.</li><li>Falta: mensagem para remarcar no mesmo dia e tarefa para a Jane ligar.</li></ul></div></div>`},
+base(){
+ const mx=Math.max(...base.cl.map(c=>c[1]));
+ return `<div class="grid g2"><div class="box"><h2>${base.tot.toLocaleString('pt-BR')} conversas encontradas no WhatsApp<small>classificadas pela IA</small></h2><div class="fun">${base.cl.map(c=>`<div class="frow"><span>${c[0]}</span><div class="bar"><i style="width:${pct(c[1],mx)}%"></i></div><em>${c[1].toLocaleString('pt-BR')}</em></div>`).join('')}</div>
+ <p class="note">Cruzado com a planilha de agendamentos e a lista de quem comprou.</p></div>
+ <div class="box"><h2>Reativação da base</h2><p style="margin:0 0 10px">Não disparar pelo número principal. Usar um segundo chip ou a API oficial, em lotes de até 50 por dia.</p><div class="cls"><span class="tag warn">1º lote: Avaliou e não fechou · 438</span><span class="tag">2º lote: Pacientes sem retorno · 612</span><span class="tag">3º lote: Só pediu informação · 2.904</span></div></div></div>
+ <div class="box" style="margin-top:18px"><h2>Amostra para revisar</h2><div class="scroll"><table><thead><tr><th>Contato</th><th>Classificação da IA</th><th>Interesse</th><th>Último contato</th><th class="n">Certeza</th><th></th></tr></thead><tbody>${base.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${r[4]}%</td><td><button data-a="toast" data-m="Classificação aprovada">Aprovar</button></td></tr>`).join('')}</tbody></table></div></div>
+ <p class="note">Números ilustrativos: a contagem real sai na Fase 1, ao conectar o WhatsApp.</p>`},
+biblioteca(){
+ const cats=[['produtos','Produtos e preços',lib.produtos.length],['processos','Processos',lib.processos.length],['objecoes','Objeções',lib.objecoes.length],['scripts','Mensagens que convertem',lib.scripts.length],['regras','Regras da IA',3],['cadencias','Cadências de retorno',cad.length]];
+ const c=S.bcat;let body='';
+ const card=(x,i,extra='')=>`<div class="it"><header><h3>${esc(x.t)}</h3>${x.p?`<span class="pr">${esc(x.p)}</span>`:''}</header>${extra}<div class="tx" id="tx${i}" ${S.editLib===c+i?'contenteditable="true"':''}>${esc(x.b)}</div><footer><span>${x.s?'Fonte: '+esc(x.s):''}</span>${S.editLib===c+i?`<button class="pri" data-a="lsave" data-i="${i}">Salvar</button>`:`<button data-a="ledit" data-i="${i}">Editar</button>`}</footer></div>`;
+ if(c==='produtos'||c==='processos')body=lib[c].map((x,i)=>card(x,i)).join('');
+ if(c==='objecoes')body=lib.objecoes.map((x,i)=>card(x,i,`<div class="ob" style="margin-top:8px"><div class="bar"><i style="width:${x.f*2.5}%"></i></div><span style="font-size:13px;color:var(--mute)">${x.f}% das conversas</span></div>`)).join('');
+ if(c==='scripts')body=lib.scripts.map(x=>`<div class="it"><h3>${esc(x.t)}</h3><div class="ab"><div class="${x.a[1]>x.b[1]?'win':''}">Versão A: ${esc(x.a[0])}<b>${x.a[1]}%</b>${x.m}</div><div class="${x.b[1]>x.a[1]?'win':''}">Versão B: ${esc(x.b[0])}<b>${x.b[1]}%</b>${x.m}</div></div></div>`).join('');
+ if(c==='regras')body=`<div class="rules">${[['pode','A IA pode','ok'],['nunca','A IA nunca','bad'],['humano','Passa para uma pessoa','warn']].map(r=>`<div class="it"><h3 class="tag ${r[2]}" style="font-size:14px;margin-bottom:10px">${r[1]}</h3><ul>${rules[r[0]].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div><p class="note">Rascunho para a Dra. Malu validar.</p>`;
+ if(c==='cadencias')body=`<div class="it"><div class="scroll"><table><thead><tr><th>Procedimento</th><th>Sessões</th><th>Lembrete de retorno</th></tr></thead><tbody>${cad.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></div><p class="note">Referências de mercado: a Dra. Malu define os intervalos finais.</p>`;
+ return `<div class="lead">A IA lê esta biblioteca antes de cada resposta, aprende com as conversas e propõe melhorias aqui. Nada muda sem aprovação.</div>
+ ${libSug.length?`<div class="ins" style="margin-bottom:18px">${libSug.map((x,i)=>`<div class="in"><p><b>${esc(x.t)}</b><br>${esc(x.b)}</p><div class="r"><button class="aib" data-a="lok" data-i="${i}">Adicionar à biblioteca</button><button class="ghost" data-a="lno" data-i="${i}">Descartar</button></div></div>`).join('')}</div>`:''}
+ <div class="lib"><div class="cats">${cats.map(k=>`<button class="${k[0]===c?'on':''}" data-a="bcat" data-k="${k[0]}">${k[1]}<span>${k[2]}</span></button>`).join('')}</div><div class="items">${body}</div></div>
+ <p class="note">Preços e textos vieram da Dra. Malu e do site; frequências e taxas são exemplos.</p>`}};
+
+function render(){const v=cv();$('#ttl').textContent=views[v][0];$('#sub').textContent=views[v][1];nav();mode();$('#view').innerHTML=R[v]();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('sh');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('sh'),1900)}
+function approve(l){if(l.sug.e)l.e=l.sug.e;for(const c of l.sug.c){if(c[0]==='Interesse')l.int=c[2]}l.sug=null;S.edit=null}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,l=leads.find(x=>x.id===+b.dataset.id),i=+b.dataset.i;
+ if(a==='open'){S.cur=+b.dataset.id;if(location.hash!=='#conversas'){location.hash='conversas';e.preventDefault();return}}
+ else if(a==='ap'){approve(l);toast('Salvo no CRM')}
+ else if(a==='ed')S.edit=l.id;
+ else if(a==='save'){l.sug.c.forEach((c,k)=>{const f=document.getElementById(`f${l.id}_${k}`);if(f)c[2]=f.value});if(E.includes(l.sug.c.find(c=>c[0]==='Etapa')?.[2]))l.sug.e=l.sug.c.find(c=>c[0]==='Etapa')[2];approve(l);toast('Editado e salvo no CRM')}
+ else if(a==='dc'){l.sug=null;S.edit=null;toast('Sugestão descartada')}
+ else if(a==='apall'){leads.filter(x=>x.sug).forEach(approve);toast('Todas aprovadas')}
+ else if(a==='use'){$('#ti').value=l.reply;$('#ti').focus();return}
+ else if(a==='mode')S.mode=S.mode==='copiloto'?'auto':'copiloto';
+ else if(a==='pause'){toast('IA pausada nesta conversa');return}
+ else if(a==='fun')S.fun=b.dataset.k;
+ else if(a==='adv'){const k=E.indexOf(l.e);if(k<E.length-1)l.e=E[k+1];toast(`${l.n} → ${l.e}`)}
+ else if(a==='iok'){const x=insights.splice(i,1)[0];libSug.push({cat:x.cat,t:'Do painel: '+x.t.split('.')[0],b:x.t});toast('Enviado para a biblioteca')}
+ else if(a==='ino')insights.splice(i,1);
+ else if(a==='bcat'){S.bcat=b.dataset.k;S.editLib=null}
+ else if(a==='lok'){const x=libSug.splice(i,1)[0];if(x.cat==='objecoes')lib.objecoes.push({t:x.t.replace(/^.*?: /,''),f:3,b:x.b});else if(lib[x.cat]&&x.cat!=='scripts')lib[x.cat].push({t:x.t,b:x.b,s:'IA (aprovado)'});toast('Adicionado à biblioteca')}
+ else if(a==='lno')libSug.splice(i,1);
+ else if(a==='ledit')S.editLib=S.bcat+i;
+ else if(a==='lsave'){const t=document.getElementById('tx'+i);if(t&&lib[S.bcat][i])lib[S.bcat][i].b=t.innerText.trim();S.editLib=null;toast('Biblioteca atualizada')}
+ else if(a==='toast'){toast(b.dataset.m);b.disabled=true;b.textContent='Aprovado';return}
+ render();
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='cf')return;e.preventDefault();const v=$('#ti').value.trim();if(!v)return;const l=leads.find(x=>x.id===S.cur);const d=new Date();l.msgs.push(['a',v,String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')]);l.reply=null;l.t='agora';render()});
+document.addEventListener('change',e=>{if(e.target.id==='se'){const l=leads.find(x=>x.id===+e.target.dataset.id);l.e=e.target.value;toast('Etapa atualizada');render()}});
+addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>
