@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imobiliária Litoral Norte SC</title>
+<meta name="claude:search" content="Estudo de viabilidade e plano de negócio enxuto para uma imobiliária de venda e revenda no Litoral Norte de Santa Catarina. Traz análise de mercado por cidade, vetores de crescimento, simulador de resultado e ponto de equilíbrio, riscos, roteiro de 90 dias e fontes. Formato de relatório com gráfico interativo, tabelas e veredito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: business case read by two future partners, calm and exact
+   IDEA an investment prospectus from a coastal developer: sea band on top, ruled tables
+   PICTURE live chart of annual result vs VGV with break-even and scenarios
+   COLOUR white ground, deep sea #0b5d7a band, sand #efe7da panels, coral #e8502f accent
+   TYPE Archivo 800 display + Inter
+   LAYOUT sea band with verdict + key figures; simulator full width (chart left, controls right); stacked below 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1417);--ink:light-dark(#14211f,#e7eeee);--mut:light-dark(#55625f,#9fb0ae);--sea:#0b5d7a;--seaI:light-dark(#0b5d7a,#5cb8d6);--sand:light-dark(#f4eee4,#15242a);--rule:light-dark(#d8d2c7,#2a3a3f);--coral:light-dark(#d9461f,#ff7a55);--good:light-dark(#0b7a55,#4fd1a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:0 0 12px}
+h3{font-size:19px;font-weight:600;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--seaI)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.hero{background:var(--sea);color:#fff}
+.hero p{color:#e3f1f5;font-size:18px}
+.hero .verdict{font-size:clamp(18px,2vw,21px);color:#fff;max-width:68ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;margin-top:26px;border-top:1px solid #ffffff55}
+.kpi{padding:14px 16px 4px 0}
+.kpi b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:#d4e8ee}
+nav.scroll{display:flex;gap:4px 18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);font-size:15px;white-space:nowrap}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{text-decoration:none;color:var(--ink);padding:8px 0}
+nav a:hover{color:var(--coral)}
+.sim{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.fig{position:relative;min-height:360px;background:var(--sand);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--sand);stroke-width:4px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-top:12px}
+.ctl output{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--coral);margin:2px 0}
+input[type=range]:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.res div{border-top:2px solid var(--ink);padding-top:6px}
+.res b{display:block;font:800 22px/1.2 Archivo,sans-serif;white-space:nowrap}
+.res span{font-size:13px;color:var(--mut)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--coral);color:var(--coral)}
+button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.note{font-size:14px;color:var(--mut)}
+.alt{background:var(--sand)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 6px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--good);font-weight:600}.dn{color:var(--coral);font-weight:600}
+.bars{margin:10px 0}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bar i{display:block;height:20px;border-radius:2px}
+.bar i.l{background:var(--seaI)}.bar i.s{background:var(--coral)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol,ul{padding-left:1.2em;max-width:72ch}li{margin-bottom:6px}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.phase div{padding:12px 18px 6px 0;border-right:1px solid var(--rule)}
+.phase div:last-child{border-right:0}
+.phase div+div{padding-left:18px}
+.phase b{font:800 18px Archivo,sans-serif;display:block;margin-bottom:4px}
+.src{font-size:14px;color:var(--mut)}
+.src li{margin-bottom:4px}
+@media(max-width:760px){.sim,.two{grid-template-columns:minmax(0,1fr)}.phase{grid-template-columns:minmax(0,1fr)}.phase div{border-right:0;border-bottom:1px solid var(--rule);padding-left:0!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);text-align:left;color:var(--mut)}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.8em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>Imobiliária em Balneário Camboriú, Itajaí e Itapema: estudo de viabilidade</h1>
+<p class="verdict"><strong>Faz sentido, como operação enxuta e com metas de corte.</strong> O mercado é grande, líquido e ainda cresce; uma boutique com dois sócios se paga a partir de cerca de <strong>R$ 1 milhão de VGV por mês</strong>, o que no ticket da região é perto de uma venda mensal. O risco não está no tamanho do mercado: está nos juros altos em 2027, no excesso de lançamentos em Itapema e Porto Belo e, sobretudo, em quanto da produção do sócio sai da Imobile junto com ele.</p>
+<div class="kpis">
+<div class="kpi"><b>R$ 13,47 bi</b><span>VGV de lançamentos em 2025 em BC, Itajaí, Itapema e Porto Belo (DWV)</span></div>
+<div class="kpi"><b>+46% / +30%</b><span>Alta do VGV em Itajaí e em BC sobre 2024; Itapema caiu 6,5%</span></div>
+<div class="kpi"><b>R$ 15,4 mil</b><span>m² anunciado em Itapema, 2º mais caro do país (FipeZAP, ago/2026)</span></div>
+<div class="kpi"><b>3,3%</b><span>Fatia que os R$ 450 mi da Imobile representam do VGV regional</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Seções">
+<a href="#simulador">Simulador</a><a href="#mercado">Mercado</a><a href="#futuro">Futuro da região</a><a href="#concorrencia">Concorrência</a><a href="#modelo">Modelo de negócio</a><a href="#financeiro">Financeiro</a><a href="#riscos">Riscos</a><a href="#roteiro">Roteiro</a><a href="#perguntas">Perguntas ao sócio</a><a href="#fontes">Fontes</a>
+</nav>
+
+<section class="band" id="simulador"><div class="in">
+<h2>Com R$ 1 milhão de VGV por mês, a operação enxuta empata</h2>
+<p class="note">Resultado anual antes do pró-labore dos sócios. Mova as premissas: o gráfico e os números se recalculam. Valores iniciais são estimativas deste estudo, não dados da Imobile.</p>
+<div class="sim">
+<div class="fig" id="fig"><svg id="chart" role="img" aria-label="Resultado anual em função do VGV"></svg></div>
+<div class="ctl">
+<div class="pre" role="group" aria-label="Cenários">
+<button data-v="15" aria-pressed="false">Conservador</button><button data-v="25" aria-pressed="true">Base</button><button data-v="40" aria-pressed="false">Otimista</button>
+</div>
+<label for="vgv">VGV anual intermediado <output id="ovgv"></output></label><input type="range" id="vgv" min="2" max="80" step="1" value="25">
+<label for="com">Comissão média sobre o VGV <output id="ocom"></output></label><input type="range" id="com" min="3" max="6" step="0.25" value="5">
+<label for="ass">Parte do VGV fechada por corretores associados <output id="oass"></output></label><input type="range" id="ass" min="0" max="80" step="5" value="40">
+<label for="spl">Repasse ao corretor associado <output id="ospl"></output></label><input type="range" id="spl" min="30" max="70" step="5" value="50">
+<label for="imp">Impostos sobre a receita <output id="oimp"></output></label><input type="range" id="imp" min="6" max="17" step="0.5" value="11">
+<label for="fix">Custo fixo mensal <output id="ofix"></output></label><input type="range" id="fix" min="15" max="80" step="1" value="33">
+<div class="res">
+<div><b id="rres"></b><span>Resultado no ano</span></div>
+<div><b id="rsoc"></b><span>Por sócio, por mês</span></div>
+<div><b id="rbe"></b><span>VGV de equilíbrio por mês</span></div>
+<div><b id="rrec"></b><span>Receita bruta no ano</span></div>
+</div>
+<button id="reset" style="margin-top:14px">Voltar ao cenário base</button>
+</div>
+</div>
+<p class="note" style="margin-top:14px">Conservador R$ 15 mi, base R$ 25 mi e otimista R$ 40 mi de VGV no primeiro ano completo. Para comparar: os R$ 450 mi da Imobile equivalem a 18 vezes o cenário base.</p>
+</div></section>
+
+<section class="band alt" id="mercado"><div class="in">
+<h2>O mercado é grande e está migrando de BC para as cidades vizinhas</h2>
+<p>Em 2025 o cinturão BC, Itapema, Itajaí e Porto Belo somou R$ 13,47 bilhões de VGV e mais de 9 mil unidades vendidas, segundo a DWV. É mais que o quíntuplo de Curitiba (R$ 2,26 bi). O dinheiro cresceu mais que o volume: houve menos unidades e mais faturamento, sinal de ticket subindo.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cidade</th><th class="n">VGV 2025 x 2024</th><th class="n">Unid. lançadas 2025</th><th class="n">m² anunciado</th><th class="n">População 2022</th><th class="n">Cresc. 2010–22</th><th>Leitura</th></tr></thead>
+<tbody>
+<tr><td>Balneário Camboriú</td><td class="n up">+30%</td><td class="n">3.239</td><td class="n">logo abaixo de Itapema</td><td class="n">139 mil</td><td class="n">cerca de 29%</td><td>Sem terreno, ticket mais alto do país; revenda e alto padrão</td></tr>
+<tr><td>Itajaí</td><td class="n up">+46%</td><td class="n">5.829</td><td class="n">R$ 13.354</td><td class="n">264 mil</td><td class="n">44%</td><td>Praia Brava e porto; maior alta de VGV</td></tr>
+<tr><td>Itapema</td><td class="n dn">−6,5%</td><td class="n">12.623</td><td class="n">R$ 15.403</td><td class="n">76 mil</td><td class="n">cerca de 66%</td><td>VGV de R$ 4,3 bi, mas em acomodação; muita oferta</td></tr>
+<tr><td>Porto Belo</td><td class="n up">+43%</td><td class="n">18.899</td><td class="n">—</td><td class="n">28 mil</td><td class="n">72%</td><td>Nova fronteira do alto padrão; risco de estoque</td></tr>
+</tbody></table></div>
+<p class="note">m² do Índice FipeZAP de agosto de 2026 (Itapema +4,9% e Itajaí +4,9% em 12 meses). Contagens de população do Censo 2022 variam entre reportagens; os valores são aproximados.</p>
+
+<h3>O ponto de atenção: muito mais lançamento do que venda</h3>
+<div class="bars" id="bars"></div>
+<p>As quatro cidades lançaram cerca de 40,6 mil unidades em 2025 e venderam pouco mais de 9 mil. Mesmo que a metodologia da DWV conte lançamentos de forma ampla, a relação de 4 para 1 indica estoque crescendo, principalmente em Porto Belo e Itapema. Para uma imobiliária isso é dupla face: construtoras com estoque pagam mais comissão e campanhas para corretores, mas o preço na revenda tende a ficar mais disputado.</p>
+</div></section>
+
+<section class="band" id="futuro"><div class="in two">
+<div>
+<h2>O futuro é bom, mas 2027 deve ser mais lento</h2>
+<p><strong>A favor.</strong> População crescendo bem acima da média do país, escassez de terreno em BC empurrando a demanda para Itajaí (Praia Brava), Itapema e Porto Belo, comprador nacional de alto poder de compra e investidor patrimonial que vê o litoral catarinense como reserva de valor.</p>
+<p><strong>Infraestrutura em curso.</strong> Nova ligação da BR-101 com a Praia Brava, túnel Itajaí–Navegantes em projeto, Via Mar (rodovia alternativa à BR-101) em planejamento, alargamentos de faixa de areia e o porto de Itajaí. São obras de prazo longo, mas sustentam a tese de valorização.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Juros e crédito</h3>
+<p>A Selic estava em 14,75% em abril de 2026, com projeção de 13,25% no fim do ano. A Abecip registrou R$ 180,9 bi em financiamentos no 1º semestre de 2026 (+23%), mas o setor já trata 2027 com cautela: a poupança perde força como fonte de recursos e a Caixa estuda subir juros.</p>
+<p><strong>O que isso significa aqui.</strong> O alto padrão do litoral depende pouco de financiamento bancário (muita compra à vista ou parcelada direto com a construtora), então sente juros menos que o resto do país. Mas juros altos deixam o investidor mais seletivo: produto bem localizado continua vendendo, produto genérico encalha.</p>
+<p><strong>Leitura:</strong> abrir em 2027 é entrar num ano mais lento, com custo menor de montar equipe e captar imóveis, e chegar estruturado se os juros caírem em 2028.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="concorrencia"><div class="in two">
+<div>
+<h2>A Imobile tem 3% do mercado: há espaço para uma boutique</h2>
+<p>Os R$ 450 mi citados pelo sócio equivalem a cerca de 3,3% do VGV de lançamentos da região. A comparação não é exata (o número da Imobile pode incluir revenda, e não foi verificado publicamente), mas mostra um mercado pulverizado: só em BC há milhares de empresas registradas como imobiliária.</p>
+<p>Isso favorece quem entra com especialização, e não com escala. A maior imobiliária ganha em acesso a lançamentos e marca; uma nova empresa ganha em atendimento próximo, velocidade e um nicho claro.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Onde uma nova imobiliária consegue competir</h3>
+<ul>
+<li><strong>Revenda de prontos e usados:</strong> comissão de cerca de 6%, menos dependência de credenciamento da construtora, e o diferencial é captar imóveis.</li>
+<li><strong>Investidor de fora:</strong> compradores de RS, PR, SP e exterior que compram à distância e precisam de assessoria completa (análise, vídeo, documentação, locação).</li>
+<li><strong>Cidades em ascensão:</strong> Praia Brava e Porto Belo, onde as grandes ainda não dominam a revenda.</li>
+<li><strong>Lançamentos selecionados:</strong> poucas construtoras parceiras, usando o relacionamento que o sócio já tem.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="modelo"><div class="in">
+<h2>Proposta: boutique de revenda e investimento, crescendo em três fases</h2>
+<p>Posicionamento sugerido: <strong>imobiliária de assessoria ao investidor no Litoral Norte</strong>, com revenda como base, lançamentos como volume e, depois, administração de locação por temporada como receita recorrente que paga o custo fixo.</p>
+<div class="phase">
+<div><b>Fase 1 · meses 0–12</b>2 sócios + 2 a 3 corretores associados. Escritório compacto em BC. Meta: R$ 25 mi de VGV, 60 imóveis captados com exclusividade, 3 construtoras parceiras.</div>
+<div><b>Fase 2 · ano 2</b>6 a 8 corretores, 1 captador dedicado, ponto em Itajaí (Praia Brava) ou Itapema. Meta: R$ 50 a 60 mi de VGV.</div>
+<div><b>Fase 3 · ano 3</b>Locação por temporada e gestão de imóveis de clientes investidores. Meta: R$ 80 mi de VGV, cerca de 0,6% do mercado, e receita recorrente cobrindo metade do fixo.</div>
+</div>
+<h3>Divisão entre os sócios</h3>
+<p>O sócio corretor como responsável técnico (CRECI) e líder comercial; você na gestão, finanças, marketing digital, dados e tecnologia (CRM, funil de leads, conteúdo para investidor). Formalizar em acordo de sócios: aporte, pró-labore, metas, cláusula de saída e regra para a carteira de clientes.</p>
+</div></section>
+
+<section class="band alt" id="financeiro"><div class="in two">
+<div>
+<h2>Investimento inicial de R$ 250 a 300 mil</h2>
+<div class="scroll"><table>
+<thead><tr><th>Custo fixo mensal (Fase 1)</th><th class="n">R$</th></tr></thead>
+<tbody>
+<tr><td>Sala ou coworking em BC</td><td class="n">7.000</td></tr>
+<tr><td>Marketing: portais, anúncios, conteúdo</td><td class="n">12.000</td></tr>
+<tr><td>Assistente administrativa</td><td class="n">4.500</td></tr>
+<tr><td>Foto, vídeo e drone</td><td class="n">3.000</td></tr>
+<tr><td>CRM, site e assinaturas</td><td class="n">2.000</td></tr>
+<tr><td>Contabilidade</td><td class="n">1.500</td></tr>
+<tr><td>CRECI, telefone, deslocamento, outros</td><td class="n">3.000</td></tr>
+<tr><th>Total</th><th class="n">33.000</th></tr>
+</tbody></table></div>
+<p class="note">Estimativas de referência para BC; ajustar com cotações reais.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Uso do investimento</h3>
+<div class="scroll"><table>
+<tbody>
+<tr><td>Abertura, CRECI jurídico, marca</td><td class="n">5.000–10.000</td></tr>
+<tr><td>Identidade visual e site</td><td class="n">15.000–25.000</td></tr>
+<tr><td>Mobiliário e equipamentos</td><td class="n">15.000–25.000</td></tr>
+<tr><td>Capital de giro: 6 meses de custo fixo</td><td class="n">200.000</td></tr>
+<tr><th>Total</th><th class="n">235.000–260.000</th></tr>
+</tbody></table></div>
+<p>O capital de giro é o item que importa: comissão entra só quando a venda fecha (e, em lançamentos, às vezes em parcelas), então os primeiros 4 a 6 meses têm pouca receita.</p>
+<p><strong>Premissas de receita:</strong> comissão média de 5% (revenda em torno de 6% e lançamentos de 4% a 5%, prática usual a confirmar com o sócio); associado fica com 50% do que fecha; impostos de cerca de 11% no Simples Nacional ou Lucro Presumido, a definir com o contador, considerando a reforma tributária a partir de 2027.</p>
+</div>
+</div></section>
+
+<section class="band" id="riscos"><div class="in">
+<h2>Os riscos que decidem o negócio</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Risco</th><th>Peso</th><th>Como reduzir</th></tr></thead>
+<tbody>
+<tr><td>Carteira do sócio não acompanha a saída (contrato, não concorrência, clientes ligados à marca Imobile)</td><td class="dn">Alto</td><td>Ler o contrato atual com advogado; não levar dados da Imobile; reconstruir carteira com captação própria desde o dia 1</td></tr>
+<tr><td>Juros altos em 2027 reduzem o giro</td><td class="dn">Alto</td><td>Foco em comprador à vista e investidor; custo fixo baixo; 6 meses de caixa</td></tr>
+<tr><td>Estoque alto em Itapema e Porto Belo derruba preço da revenda</td><td>Médio</td><td>Selecionar imóveis captados por preço realista; usar o estoque a favor com campanhas de construtoras</td></tr>
+<tr><td>Dependência de um único vendedor (o sócio)</td><td>Médio</td><td>Recrutar 2 associados nos primeiros 90 dias; meta de que 40% do VGV venha deles no ano 1</td></tr>
+<tr><td>Acesso a lançamentos dominado pelas grandes</td><td>Médio</td><td>Credenciamento com construtoras médias e novas entrantes na região, que buscam canais de venda</td></tr>
+<tr><td>Comissão concentrada em poucas vendas grandes</td><td>Médio</td><td>Pipeline com muitas oportunidades menores e receita recorrente de locação a partir do ano 2</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="roteiro"><div class="in two">
+<div>
+<h2>Primeiros 90 dias</h2>
+<ol>
+<li><strong>Semanas 1–2:</strong> revisar contrato do sócio com a Imobile; acordo de sócios; definir regime tributário.</li>
+<li><strong>Semanas 3–6:</strong> CNPJ, CRECI jurídico, marca, CRM e site; perfis em portais.</li>
+<li><strong>Semanas 5–10:</strong> captar os primeiros 30 imóveis com exclusividade; credenciar com 3 construtoras.</li>
+<li><strong>Semanas 8–12:</strong> recrutar 2 corretores associados; lançar conteúdo para o investidor de fora; primeiras vendas.</li>
+</ol>
+</div>
+<div>
+<h3 style="margin-top:0">Metas de corte para continuar</h3>
+<ul>
+<li><strong>Mês 6:</strong> R$ 6 mi de VGV fechado ou em contrato, 40 captações ativas.</li>
+<li><strong>Mês 12:</strong> VGV acima do equilíbrio (cerca de R$ 12 mi no ano) e ao menos 25% vindo dos associados.</li>
+<li>Se o mês 6 ficar abaixo de metade da meta, rever o modelo antes de gastar o restante do capital de giro.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="perguntas"><div class="in">
+<h2>Antes de decidir, o sócio precisa responder</h2>
+<ol>
+<li>Quanto VGV ele fechou pessoalmente nos últimos 12 e 24 meses, e quanto disso foi revenda e quanto foi lançamento?</li>
+<li>Qual a comissão que recebe hoje (percentual e valor anual)? Esse é o custo de oportunidade dele e a base do pró-labore.</li>
+<li>O contrato com a Imobile tem cláusula de não concorrência, exclusividade ou multa?</li>
+<li>Quantos clientes e proprietários confiam nele pessoalmente, e não na marca?</li>
+<li>Quais construtoras o credenciariam diretamente, e em que condições?</li>
+<li>Os R$ 450 mi da Imobile são de quê: lançamentos, revenda, ou ambos, em qual período?</li>
+</ol>
+<p>As respostas 1 e 2 definem o cenário certo no simulador. Se ele fechou mais de R$ 20 mi por ano sozinho, o cenário base é realista desde o primeiro ano.</p>
+</div></section>
+
+<footer class="band alt" id="fontes"><div class="in">
+<h2>Fontes</h2>
+<ul class="src">
+<li><a href="https://exame.com/mercado-imobiliario/venda-de-imoveis-em-balneario-camboriu-e-regiao-soma-r-134-bi-em-2025/">Exame: venda de imóveis em BC e região soma R$ 13,4 bi em 2025 (dados DWV)</a></li>
+<li><a href="https://portas.com.br/noticias/litoral-norte-de-sc-soma-r-134-bi-em-vgv-em-2025/">Portas: Litoral Norte de SC soma R$ 13,4 bi em VGV em 2025</a></li>
+<li><a href="https://www.lancamentositapema.com.br/blog/itapema-m2-agosto-2026-fipezap-valorizacao/">Itapema tem o 2º m² mais caro do Brasil em agosto de 2026 (FipeZAP)</a></li>
+<li><a href="https://visornoticias.com.br/itapema-continua-na-lideranca-do-metro-quadrado-mais-caro-do-brasil-e-amplia-vantagem-sobre-bc/">Visor Notícias: Itapema amplia vantagem sobre BC no m²</a></li>
+<li><a href="https://blog.valenbrasil.com/itajai/">Itajaí: preço do m², bairros e porto</a></li>
+<li><a href="https://www.nsctotal.com.br/?p=6879903">NSC Total: Itajaí passa a 5ª cidade mais populosa de SC (Censo 2022)</a></li>
+<li><a href="https://www.nsctotal.com.br/?p=7269738">NSC Total: cidades de SC que mais que dobraram de tamanho</a></li>
+<li><a href="https://www.nsctotal.com.br/?p=7863363">NSC Total: mercado do Litoral de SC fatura mais mesmo com menos volume</a></li>
+<li><a href="https://www.nsctotal.com.br/?p=7737690">NSC Total: Praia Brava e a nova ligação da BR-101</a></li>
+<li><a href="https://www.nsctotal.com.br/?p=7786561">NSC Total: túnel Itajaí–Navegantes</a></li>
+<li><a href="https://www.nsctotal.com.br/?p=7598491">NSC Total: projeto da Via Mar</a></li>
+<li><a href="https://istoedinheiro.com.br/selic-cai-mas-credito-imobiliario-continua-caro-o-que-falta-para-as-taxas-cairem">IstoÉ Dinheiro: Selic cai, mas crédito imobiliário continua caro</a></li>
+<li><a href="https://portas.com.br/mercado-imobiliario/selic-alta-juros-financiamento-imobiliario-2027-abecip/">Portas: Selic alta e financiamento imobiliário em 2027 (Abecip)</a></li>
+<li><a href="https://www.infomoney.com.br/?p=3399708">InfoMoney: setor vê 2026 forte, mas trata 2027 com cautela</a></li>
+<li><a href="https://www.seudinheiro.com/2026/financas-pessoais/a-selic-alta-bateu-caixa-estuda-aumentar-juros-no-financiamento-imobiliario-julw/">Seu Dinheiro: Caixa estuda aumentar juros do financiamento</a></li>
+<li><a href="https://fiesc.com.br/sites/default/files/inline-files/Final%20%28site%29%20-%20Boletim%20Construc%CC%A7a%CC%83o%20Civil%20-%20Economia%20FIESC%20v4.1.pdf">FIESC: boletim da construção civil</a></li>
+</ul>
+<p class="note">O VGV de R$ 450 mi da Imobile foi informado pelo sócio e não foi verificado em fonte pública. Custos, comissões e impostos são estimativas de referência. Estudo de dezembro de 2026.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const brl=v=>(v<0?'−':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{maximumFractionDigits:0});
+const mi=v=>{const a=Math.abs(v),sg=v<0?'−':'';return a<1e6?sg+'R$ '+Math.round(a/1e3).toLocaleString('pt-BR')+' mil':sg+'R$ '+(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi'};
+const ids=['vgv','com','ass','spl','imp','fix'];
+const base={vgv:25,com:5,ass:40,spl:50,imp:11,fix:33};
+const p=()=>{const o={};ids.forEach(k=>o[k]=+$(k).value);return o};
+const margin=o=>o.com/100*(1-o.imp/100-(o.ass/100)*(o.spl/100));
+const result=(o,v)=>v*1e6*margin(o)-o.fix*1000*12;
+const svg=$('chart');
+const draw=()=>{
+const o=p(),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+const L=W<520?44:64,R=18,T=26,B=40,xm=80;
+const ymax=Math.max(result(o,xm),1e5),ymin=Math.min(result(o,0),-1e5);
+const x=v=>L+(v/xm)*(W-L-R),y=r=>T+(ymax-r)/(ymax-ymin)*(H-T-B);
+const be=o.fix*12000/margin(o)/1e6;
+let g='';
+const step=ymax-ymin>4e6?1e6:5e5;
+for(let r=Math.ceil(ymin/step)*step;r<=ymax;r+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${y(r)}" y2="${y(r)}" stroke="var(--rule)" stroke-width="${r===0?1.5:1}"/>`;g+=`<text x="${L-6}" y="${y(r)+4}" text-anchor="end">${(Math.abs(r)<1?0:r/1e6).toLocaleString('pt-BR')}</text>`}
+const tx=W<520?[0,20,40,60,80]:[0,10,20,30,40,50,60,70,80];
+tx.forEach(v=>g+=`<text x="${x(v)}" y="${H-B+20}" text-anchor="middle">${v}</text>`);
+g+=`<text x="${W-R}" y="${H-6}" text-anchor="end">VGV anual, R$ milhões</text><text x="${L}" y="${T-10}">Resultado anual, R$ mi</text>`;
+g+=`<polygon points="${x(0)},${y(0)} ${x(Math.min(be,xm))},${y(0)} ${x(0)},${y(result(o,0))}" fill="var(--coral)" opacity=".14"/>`;
+if(be<xm)g+=`<polygon points="${x(be)},${y(0)} ${x(xm)},${y(0)} ${x(xm)},${y(result(o,xm))}" fill="var(--seaI)" opacity=".14"/>`;
+[15,25,40].forEach(v=>{g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${y(0)}" y2="${y(result(o,v))}" stroke="var(--mut)" stroke-dasharray="3 3"/>`});
+g+=`<line x1="${x(0)}" y1="${y(result(o,0))}" x2="${x(xm)}" y2="${y(result(o,xm))}" stroke="var(--ink)" stroke-width="2.5"/>`;
+if(be<xm){g+=`<circle cx="${x(be)}" cy="${y(0)}" r="5" fill="var(--ink)"/><text x="${x(be)+8}" y="${y(0)+18}">Equilíbrio: ${be.toLocaleString('pt-BR',{maximumFractionDigits:1})} mi/ano</text>`}
+const r=result(o,o.vgv),cx=x(Math.min(o.vgv,xm)),cy=y(r);
+g+=`<circle cx="${cx}" cy="${cy}" r="8" fill="var(--coral)" stroke="var(--sand)" stroke-width="3"/>`;
+const lab=`${mi(r)} com ${o.vgv} mi`;const right=cx<W*0.6;
+g+=`<text x="${right?cx+12:cx-12}" y="${cy-12}" text-anchor="${right?'start':'end'}" style="fill:var(--ink);font-weight:600">${lab}</text>`;
+svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const upd=()=>{
+const o=p();
+$('ovgv').textContent='R$ '+o.vgv+' mi';$('ocom').textContent=o.com.toLocaleString('pt-BR')+'%';$('oass').textContent=o.ass+'%';$('ospl').textContent=o.spl+'%';$('oimp').textContent=o.imp.toLocaleString('pt-BR')+'%';$('ofix').textContent='R$ '+o.fix+' mil';
+const r=result(o,o.vgv),be=o.fix*12000/margin(o);
+$('rres').textContent=mi(r);$('rres').style.color=r<0?'var(--coral)':'var(--good)';
+$('rsoc').textContent=brl(Math.round(r/2/12/100)*100);
+$('rbe').textContent=mi(be/12);
+$('rrec').textContent=mi(o.vgv*1e6*o.com/100);
+document.querySelectorAll('.pre button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===o.vgv));
+draw();
+};
+ids.forEach(k=>$(k).addEventListener('input',upd));
+document.querySelectorAll('.pre button').forEach(b=>b.addEventListener('click',()=>{$('vgv').value=b.dataset.v;upd()}));
+$('reset').addEventListener('click',()=>{ids.forEach(k=>$(k).value=base[k]);upd()});
+const bars=[['Porto Belo',18899],['Itapema',12623],['Itajaí',5829],['BC',3239]];
+const tot=bars.reduce((a,b)=>a+b[1],0),max=tot;
+$('bars').innerHTML=bars.map(([n,v])=>`<div class="bar"><span>${n}</span><i class="l" style="width:${v/max*100}%"></i><em>${v.toLocaleString('pt-BR')}</em></div>`).join('')+
+`<div class="bar"><span><b>Lançadas</b></span><i class="l" style="width:100%"></i><em><b>${tot.toLocaleString('pt-BR')}</b></em></div>`+
+`<div class="bar"><span><b>Vendidas</b></span><i class="s" style="width:${9000/max*100}%"></i><em><b>9.000+</b></em></div>`;
+upd();
+}
+</script>
+</body>
+</html>
